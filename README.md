@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/LOGO_DM.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/LOGO.png">
-    <img alt="SirfBill Logo" src="assets/LOGO.png" width="300">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icon.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/iconn.png">
+    <img alt="SirfBill Logo" src="assets/desktop_icon.png" width="180">
   </picture>
   <br/>
   <h1>SirfBill POS - Manju Medical Stores & Digital Clinic</h1>

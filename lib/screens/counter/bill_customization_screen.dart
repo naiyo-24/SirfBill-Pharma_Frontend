@@ -1029,6 +1029,7 @@ class _BillCustomizationScreenState
                       );
 
                       final leftPane = DefaultTabController(
+                        key: ValueKey(isDesktop),
                         length: isDesktop ? 2 : 3,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

@@ -62,18 +62,18 @@ final goRouter = GoRouter(
     
     final isLoginRoute = state.matchedLocation == '/role_login' ||
         state.matchedLocation == '/subscription-login' ||
-        state.matchedLocation == '/subscription' ||
         state.matchedLocation == '/splash' ||
         state.matchedLocation == '/dashboard';
+    final isSubscriptionRoute = state.matchedLocation == '/subscription';
 
-    // If not logged in and not on login/dashboard/splash, redirect to dashboard
-    if (!isLoggedIn && !isLoginRoute) {
+    // If not logged in and not on login/dashboard/splash/subscription, redirect to dashboard
+    if (!isLoggedIn && !isLoginRoute && !isSubscriptionRoute) {
       return '/dashboard';
     }
 
     // If logged in and trying to access login/dashboard/splash, redirect to app
     if (isLoggedIn && isLoginRoute) {
-      return '/counter/billing'; 
+      return '/counter/billing';
     }
 
     return null;

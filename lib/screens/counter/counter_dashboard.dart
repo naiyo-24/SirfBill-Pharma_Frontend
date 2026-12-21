@@ -721,9 +721,31 @@ const _DashboardLiveClock(isMobile: false),
                           resetAllSessionProviders(ref);
                         }
                       }
+                    } else if (value == 'subscription') {
+                      context.go('/subscription');
                     }
                   },
                   itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'subscription',
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.workspace_premium_rounded,
+                              size: 18, color: Color(0xFF166534)),
+                          SizedBox(width: 10),
+                          Text(
+                            'Subscription',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF166534),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     const PopupMenuItem(
                       value: 'logout',
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),

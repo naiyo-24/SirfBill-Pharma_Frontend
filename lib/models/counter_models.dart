@@ -7,6 +7,7 @@ class Customer {
   final bool isActive;
   final String? createdAt;
   final String? tenantId;
+  final String? doctorName;
 
   Customer({
     required this.id,
@@ -17,6 +18,7 @@ class Customer {
     this.location = '',
     this.isActive = true,
     this.createdAt,
+    this.doctorName,
   });
 
   Map<String, dynamic> toJson() {
@@ -28,6 +30,7 @@ class Customer {
       'email': email,
       'location': location,
       'is_active': isActive,
+      'doctor_name': doctorName,
     };
   }
 
@@ -41,6 +44,7 @@ class Customer {
       location: json['location'] ?? '',
       isActive: json['is_active'] ?? true,
       createdAt: json['created_at'],
+      doctorName: json['doctor_name'],
     );
   }
 }

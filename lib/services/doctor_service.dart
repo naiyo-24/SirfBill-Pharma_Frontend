@@ -1,5 +1,3 @@
-import '../config/api_client.dart';
-
 class Doctor {
   final String id;
   final String name;
@@ -13,13 +11,6 @@ class Doctor {
 
 class DoctorService {
   static Future<List<Doctor>> fetchDoctors() async {
-    final response = await ApiClient().dio.get('/api/admin/doctors/');
-
-    if (response.statusCode == 200) {
-      final List<dynamic> data = response.data;
-      return data.map((json) => Doctor.fromJson(json)).toList();
-    } else {
-      throw Exception('Failed to fetch doctors: ${response.data}');
-    }
+    return [];
   }
 }

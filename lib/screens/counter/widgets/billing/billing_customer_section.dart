@@ -203,91 +203,33 @@ Widget _buildCompactField(
                           ),
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            value: widget.billingState.selectedDoctorId,
-                            isExpanded: true,
-                            icon: const Icon(
-                              Icons.keyboard_arrow_down,
-                              size: 14,
-                            ),
-                            style: TextStyle(
+                        child: TextFormField(
+                          controller: widget.newDoctorController,
+                          onChanged: (val) {
+                            final trimmed = val.trim();
+                            widget.notifier.updateDoctor(
+                              trimmed.isEmpty ? 'walk-in' : 'new',
+                              trimmed.isEmpty ? 'Walk-in' : trimmed,
+                            );
+                          },
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Theme.of(context).brightness == Brightness.dark
+                                ? Colors.white
+                                : const Color(0xFF1E293B),
+                          ),
+                          decoration: const InputDecoration(
+                            hintText: 'Enter doctor name (optional)',
+                            hintStyle: TextStyle(
+                              color: Color(0xFF94A3B8),
                               fontSize: 10,
-                              color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF1E293B),
                             ),
-                            onChanged: (String? newValue) {
-                              if (newValue != null) {
-                                if (newValue == 'walk-in') {
-                                  widget.notifier.updateDoctor(
-                                    'walk-in',
-                                    'Walk-in',
-                                  );
-                                } else if (newValue == 'new') {
-                                  widget.notifier.updateDoctor(
-                                    'new',
-                                    'New Doctor',
-                                  );
-                                } else {
-                                  final doc = widget.doctorsList.firstWhere(
-                                    (d) => d.id == newValue,
-                                  );
-                                  widget.notifier.updateDoctor(newValue, doc.name);
-                                }
-                              }
-                            },
-                            items: [
-                              const DropdownMenuItem(
-                                value: 'walk-in',
-                                child: Text('Walk-in'),
-                              ),
-                              ...widget.doctorsList.map(
-                                (doc) => DropdownMenuItem(
-                                  value: doc.id,
-                                  child: Text(doc.name),
-                                ),
-                              ),
-                              const DropdownMenuItem(
-                                value: 'new',
-                                child: Text('+ Add New Doctor'),
-                              ),
-                            ],
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(vertical: 8),
                           ),
                         ),
                       ),
-                      if (widget.billingState.selectedDoctorId == 'new') ...[
-                        const SizedBox(height: 4),
-                        Container(
-                          height: 32,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Theme.of(context).dividerColor,
-                            ),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: TextField(
-                            controller: widget.newDoctorController,
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF1E293B),
-                            ),
-                            decoration: const InputDecoration(
-                              hintText: 'Enter doctor name',
-                              hintStyle: TextStyle(
-                                color: Color(0xFF94A3B8),
-                                fontSize: 10,
-                              ),
-                              border: InputBorder.none,
-                              isDense: true,
-                              contentPadding: EdgeInsets.symmetric(
-                                vertical: 8,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                   const SizedBox(height: 12),

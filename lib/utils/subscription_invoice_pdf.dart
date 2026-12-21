@@ -51,9 +51,19 @@ class SubscriptionInvoicePdf {
                       children: [
                         pw.Row(
                           children: [
-                            pw.Image(logoImage,
-                                width: 42, height: 42, fit: pw.BoxFit.contain),
-                            pw.SizedBox(width: 8),
+                            pw.Container(
+                              padding: const pw.EdgeInsets.all(6),
+                              decoration: pw.BoxDecoration(
+                                color: PdfColors.white,
+                                border: pw.Border.all(color: _border),
+                                borderRadius: pw.BorderRadius.circular(8),
+                              ),
+                              child: pw.Image(logoImage,
+                                  width: 72,
+                                  height: 72,
+                                  fit: pw.BoxFit.contain),
+                            ),
+                            pw.SizedBox(width: 10),
                             pw.Text(
                               'SirfBill Pharma',
                               style: pw.TextStyle(

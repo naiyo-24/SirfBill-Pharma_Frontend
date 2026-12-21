@@ -1759,6 +1759,11 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(customerProvider, (prev, next) {
+      if (next.hasValue && prev?.value != next.value) {
+        _fetchCustomers();
+      }
+    });
     ref.listen<AsyncValue<Map<String, dynamic>>>(settingsProvider, (previous, next) {
       next.whenData((settings) {
         if (mounted) {

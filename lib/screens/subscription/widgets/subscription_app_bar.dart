@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'subscription_status_widgets.dart';
+
+// --- Responsive AppBar for Subscription Screen ---
+class SubscriptionAppBar extends StatelessWidget
+    implements PreferredSizeWidget {
+  final bool isDark;
+  final bool isMobile;
+  final bool isRefreshing;
+  final VoidCallback onRefresh;
+  final VoidCallback onToggleTheme;
+
+  const SubscriptionAppBar({
+    super.key,
+    required this.isDark,
+    required this.isMobile,
+    required this.isRefreshing,
+    required this.onRefresh,
+    required this.onToggleTheme,
+  });
+
+  @override
+  Size get preferredSize => Size.fromHeight(isMobile ? 64 : 88);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      toolbarHeight: isMobile ? 64 : 88,
+      automaticallyImplyLeading: false,
+      leadingWidth: isMobile ? 76 : 150,
+      leading: Padding(
+        padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
+        child: OverflowBox(
+          maxHeight: isMobile ? 72 : 160,
+          maxWidth: isMobile ? 80 : 200,
+          alignment: Alignment.centerLeft,
+          child: Image.asset(
+            isDark ? 'assets/icon.png' : 'assets/iconn.png',
+            height: isMobile ? 72 : 160,
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      centerTitle: true,
+      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+      elevation: 0,
+      title: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          'Subscription Plans',
+          style: TextStyle(
+            fontSize: isMobile ? 17 : 22,
+            fontWeight: FontWeight.w800,
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
+          ),
+        ),
+      ),
+      actions: [
+        if (!isMobile) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: SubscriptionLiveClock(isDark: isDark),
+          ),
+          const SizedBox(width: 8),
+        ],
+        IconButton(
+          tooltip: 'Refresh',
+          onPressed: isRefreshing ? null : onRefresh,
+          icon: isRefreshing
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Icon(
+                  Icons.refresh_rounded,
+                  color: isDark ? Colors.white : const Color(0xFF1E293B),
+                ),
+        ),
+        IconButton(
+          onPressed: onToggleTheme,
+          icon: Icon(
+            isDark ? Icons.light_mode : Icons.dark_mode,
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
+          ),
+        ),
+        if (isMobile)
+          IconButton(
+            tooltip: 'Logout',
+            onPressed: () => context.go('/dashboard'),
+            icon: const Icon(Icons.logout_rounded, color: Colors.red),
+          )
+        else ...[
+          const SizedBox(width: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 22),
+            child: OutlinedButton.icon(
+              onPressed: () => context.go('/dashboard'),
+              icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
+              label: const Text(
+                'Logout',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.red,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Colors.red),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+        ],
+      ],
+    );
+  }
+}

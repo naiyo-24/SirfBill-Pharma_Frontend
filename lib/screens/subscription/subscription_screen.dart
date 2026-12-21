@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/theme_provider.dart';
 import '../../services/subscription_service.dart';
 import '../../utils/server_time_helper.dart';
 import '../../utils/subscription_invoice_pdf.dart';
+import 'widgets/subscription_app_bar.dart';
 import 'widgets/subscription_pricing_widgets.dart';
 import 'widgets/subscription_status_widgets.dart';
 
@@ -114,102 +114,16 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
 
     return Scaffold(
       backgroundColor: bgColor,
-      appBar: AppBar(
-        toolbarHeight: isMobileAppBar ? 64 : 88,
-        automaticallyImplyLeading: false,
-        leadingWidth: isMobileAppBar ? 76 : 150,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
-          child: OverflowBox(
-            maxHeight: isMobileAppBar ? 72 : 160,
-            maxWidth: isMobileAppBar ? 80 : 200,
-            alignment: Alignment.centerLeft,
-            child: Image.asset(
-              isDark ? 'assets/icon.png' : 'assets/iconn.png',
-              height: isMobileAppBar ? 72 : 160,
-              fit: BoxFit.contain,
-            ),
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-        elevation: 0,
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            'Subscription Plans',
-            style: TextStyle(
-              fontSize: isMobileAppBar ? 17 : 22,
-              fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : const Color(0xFF1E293B),
-            ),
-          ),
-        ),
-        actions: [
-          if (!isMobileAppBar) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: SubscriptionLiveClock(isDark: isDark),
-            ),
-            const SizedBox(width: 8),
-          ],
-          IconButton(
-            tooltip: 'Refresh',
-            onPressed: _isRefreshing ? null : _handleRefresh,
-            icon: _isRefreshing
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Icon(
-                    Icons.refresh_rounded,
-                    color: isDark ? Colors.white : const Color(0xFF1E293B),
-                  ),
-          ),
-          IconButton(
-            onPressed: () => ref.read(themeProvider.notifier).toggleTheme(),
-            icon: Icon(
-              isDark ? Icons.light_mode : Icons.dark_mode,
-              color: isDark ? Colors.white : const Color(0xFF1E293B),
-            ),
-          ),
-          if (isMobileAppBar)
-            IconButton(
-              tooltip: 'Logout',
-              onPressed: () => context.go('/dashboard'),
-              icon: const Icon(Icons.logout_rounded, color: Colors.red),
-            )
-          else ...[
-            const SizedBox(width: 6),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 22),
-              child: OutlinedButton.icon(
-                onPressed: () => context.go('/dashboard'),
-                icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
-                label: const Text(
-                  'Logout',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.red,
-                  ),
-                ),
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Colors.red),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 14),
-          ],
-        ],
+      appBar: SubscriptionAppBar(
+        isDark: isDark,
+        isMobile: isMobileAppBar,
+        isRefreshing: _isRefreshing,
+        onRefresh: _handleRefresh,
+        onToggleTheme: () => ref.read(themeProvider.notifier).toggleTheme(),
       ),
       body: RepaintBoundary(
         child: CustomPaint(
-          painter: _SubscriptionDotGridPainter(
+          painter: SubscriptionDotGridPainter(
             color: isDark
                 ? Colors.white.withValues(alpha: 0.05)
                 : const Color(0xFFB5DCD1),
@@ -307,32 +221,5 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         ),
       ),
     );
-  }
-}
-
-class _SubscriptionDotGridPainter extends CustomPainter {
-  final Color color;
-
-  _SubscriptionDotGridPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    const double spacing = 20.0;
-    const double radius = 1.0;
-
-    for (double x = 0; x < size.width; x += spacing) {
-      for (double y = 0; y < size.height; y += spacing) {
-        canvas.drawCircle(Offset(x, y), radius, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _SubscriptionDotGridPainter oldDelegate) {
-    return oldDelegate.color != color;
   }
 }

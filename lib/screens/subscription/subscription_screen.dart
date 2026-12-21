@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/theme_provider.dart';
+import '../../services/subscription_service.dart';
+import '../../utils/server_time_helper.dart';
+import '../../utils/subscription_invoice_pdf.dart';
 import 'widgets/subscription_pricing_widgets.dart';
 import 'widgets/subscription_status_widgets.dart';
 
@@ -16,37 +20,79 @@ class SubscriptionScreen extends ConsumerStatefulWidget {
 class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   String? _selectedPlanId;
   bool _isRefreshing = false;
+  ShopSubscriptionModel? _subscription;
+  List<SubscriptionInvoiceModel> _liveInvoices = [];
 
-  final List<SubscriptionInvoiceRecord> _mockInvoices = const [
-    SubscriptionInvoiceRecord(
-      invoiceNo: 'INV-SUB-20261128-01',
-      date: '2026-11-28',
-      planCycle: 'SirfBill Pharma (1 Month)',
-      amount: '₹353',
-      paymentRef: 'pay_Phase2Mock001',
-      status: 'ACTIVE',
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _handleRefresh();
+  }
 
-  void _handleSubscribe(SubscriptionPlan plan) {
+  String _planCodeFromId(String id) {
+    switch (id) {
+      case 'plan_3m':
+        return '3M';
+      case 'plan_6m':
+        return '6M';
+      case 'plan_12m':
+        return '12M';
+      default:
+        return '1M';
+    }
+  }
+
+  Future<void> _handleSubscribe(SubscriptionPlan plan) async {
     setState(() => _selectedPlanId = plan.id);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Selected ${plan.durationLabel} (${plan.priceLabel} ${plan.gstNote})',
+    try {
+      final invoice = await SubscriptionService.checkout(
+        planCode: _planCodeFromId(plan.id),
+        paymentRef: 'pay_${ServerTimeHelper.nowIst().millisecondsSinceEpoch}',
+      );
+      await _handleRefresh();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Activated ${plan.durationLabel} • Invoice ${invoice.invoiceNo} generated!',
+          ),
+          backgroundColor: const Color(0xFF166534),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        backgroundColor: const Color(0xFF166534),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    );
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Checkout failed: $e'),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   Future<void> _handleRefresh() async {
     setState(() => _isRefreshing = true);
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    if (!mounted) return;
-    setState(() => _isRefreshing = false);
+    try {
+      final status = await SubscriptionService.getStatus();
+      if (!mounted) return;
+      setState(() {
+        _subscription = status.subscription;
+        _liveInvoices = status.invoices;
+      });
+    } catch (_) {
+      // Keep existing UI state if offline
+    } finally {
+      if (mounted) {
+        setState(() => _isRefreshing = false);
+      }
+    }
+  }
+
+  Future<void> _downloadInvoice(SubscriptionInvoiceModel invoice) async {
+    await SubscriptionInvoicePdf.downloadOrPrint(invoice);
   }
 
   Future<void> _openWhatsApp() async {
@@ -181,13 +227,34 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                 constraints: const BoxConstraints(maxWidth: 1180),
                 child: Column(
                   children: [
-                    SubscriptionLicenseBanner(
-                      isDark: isDark,
-                      planName: 'SirfBill Pharma Suite (1 Month)',
-                      validUntil: '2026-12-28',
-                      daysRemaining: 30,
-                      latestInvoiceNo: _mockInvoices.first.invoiceNo,
-                      onViewInvoice: () {},
+                    Builder(
+                      builder: (context) {
+                        final sub = _subscription;
+                        final nowIst = ServerTimeHelper.nowIst();
+                        final daysRemaining = sub != null
+                            ? sub.endsAtIst
+                                .difference(nowIst)
+                                .inDays
+                                .clamp(0, 9999)
+                            : 0;
+                        final validUntilStr = sub != null
+                            ? '${DateFormat('dd MMM yyyy, hh:mm a').format(sub.endsAtIst)} IST'
+                            : 'No Active Plan';
+                        final latestInv = _liveInvoices.isNotEmpty
+                            ? _liveInvoices.first
+                            : null;
+
+                        return SubscriptionLicenseBanner(
+                          isDark: isDark,
+                          planName: sub?.planName ?? 'SirfBill Pharma Suite',
+                          validUntil: validUntilStr,
+                          daysRemaining: daysRemaining,
+                          latestInvoiceNo: latestInv?.invoiceNo ?? 'N/A',
+                          onViewInvoice: latestInv != null
+                              ? () => _downloadInvoice(latestInv)
+                              : () {},
+                        );
+                      },
                     ),
                     const SizedBox(height: 28),
                     SubscriptionHeaderSection(
@@ -203,8 +270,26 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                     const SizedBox(height: 20),
                     SubscriptionInvoicesTable(
                       isDark: isDark,
-                      invoices: _mockInvoices,
-                      onViewInvoice: (_) {},
+                      invoices: _liveInvoices
+                          .map((inv) => SubscriptionInvoiceRecord(
+                                invoiceNo: inv.invoiceNo,
+                                date: DateFormat('dd MMM yyyy')
+                                    .format(inv.purchasedAtIst),
+                                planCycle: inv.planName,
+                                amount:
+                                    '₹${inv.totalAmount.toStringAsFixed(0)}',
+                                paymentRef: inv.paymentRef,
+                                status: inv.settlementStatus,
+                              ))
+                          .toList(),
+                      onViewInvoice: (rec) {
+                        final match = _liveInvoices.where(
+                          (i) => i.invoiceNo == rec.invoiceNo,
+                        );
+                        if (match.isNotEmpty) {
+                          _downloadInvoice(match.first);
+                        }
+                      },
                     ),
                     const SizedBox(height: 20),
                     SubscriptionEnquiryDesk(

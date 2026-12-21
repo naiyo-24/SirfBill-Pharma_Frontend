@@ -165,20 +165,55 @@ class SubscriptionPlanCard extends StatelessWidget {
     required this.onSubscribe,
   });
 
+  Color _tierColor() {
+    switch (plan.id) {
+      case 'plan_3m':
+        return const Color(0xFF0284C7);
+      case 'plan_6m':
+        return const Color(0xFF6366F1);
+      case 'plan_12m':
+        return const Color(0xFF7C3AED);
+      default:
+        return const Color(0xFF10B981);
+    }
+  }
+
+  String _tierHeaderLabel() {
+    if (plan.badgeText != null) return plan.badgeText!;
+    switch (plan.id) {
+      case 'plan_3m':
+        return 'POPULAR • 3 MONTHS';
+      default:
+        return 'STANDARD • MONTHLY';
+    }
+  }
+
+  String _daysPill() {
+    switch (plan.id) {
+      case 'plan_3m':
+        return '90 Days';
+      case 'plan_6m':
+        return '180 Days';
+      case 'plan_12m':
+        return '365 Days';
+      default:
+        return '30 Days';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final cardBg = isDark ? const Color(0xFF1E293B) : Colors.white;
     final titleColor = isDark ? Colors.white : const Color(0xFF0F172A);
     final mutedColor =
         isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
-    final accentColor =
-        isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
+    final tierColor = _tierColor();
     final borderColor = plan.isHighlighted || isSelected
-        ? (isDark ? const Color(0xFF22C55E) : const Color(0xFF166534))
+        ? tierColor
         : (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0));
 
     return Container(
-      padding: const EdgeInsets.all(22),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(18),
@@ -189,77 +224,88 @@ class SubscriptionPlanCard extends StatelessWidget {
         boxShadow: [
           if (!isDark)
             BoxShadow(
-              color: (plan.isHighlighted
-                      ? const Color(0xFF166534)
-                      : Colors.black)
-                  .withValues(alpha: plan.isHighlighted ? 0.10 : 0.04),
-              blurRadius: 18,
-              offset: const Offset(0, 6),
+              color: (plan.isHighlighted ? tierColor : Colors.black)
+                  .withValues(alpha: plan.isHighlighted ? 0.14 : 0.05),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
             ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            height: 26,
-            child: plan.badgeText != null
-                ? Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: plan.isHighlighted
-                          ? const Color(0xFF166534)
-                          : (isDark
-                              ? const Color(0xFF064E3B)
-                              : const Color(0xFFDCFCE7)),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      plan.badgeText!,
+          // --- Colored Tier Header Bar ---
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            color: tierColor,
+            child: Text(
+              _tierHeaderLabel(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.6,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      plan.durationLabel,
                       style: TextStyle(
-                        fontSize: 10.5,
+                        fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 0.4,
-                        color: plan.isHighlighted
-                            ? Colors.white
-                            : accentColor,
+                        color: titleColor,
                       ),
                     ),
-                  )
-                : const SizedBox.shrink(),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            plan.durationLabel,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: titleColor,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            plan.priceLabel,
-            style: TextStyle(
-              fontSize: 34,
-              fontWeight: FontWeight.w900,
-              color: accentColor,
-              height: 1.05,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            plan.gstNote,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: mutedColor,
-            ),
-          ),
-          const SizedBox(height: 18),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: tierColor.withValues(alpha: isDark ? 0.22 : 0.10),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        _daysPill(),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: tierColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  plan.priceLabel,
+                  style: TextStyle(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w900,
+                    color: titleColor,
+                    height: 1.05,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  plan.gstNote,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: mutedColor,
+                  ),
+                ),
+                const SizedBox(height: 18),
           Divider(
             height: 1,
             color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
@@ -274,7 +320,7 @@ class SubscriptionPlanCard extends StatelessWidget {
                   Icon(
                     Icons.check_circle_rounded,
                     size: 16,
-                    color: accentColor,
+                    color: tierColor,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -300,24 +346,25 @@ class SubscriptionPlanCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onSubscribe,
               style: ElevatedButton.styleFrom(
-                backgroundColor: plan.isHighlighted
-                    ? const Color(0xFF166534)
-                    : (isDark
-                        ? const Color(0xFF059669)
-                        : const Color(0xFF22C55E)),
+                backgroundColor: isDark
+                    ? const Color(0xFF0F172A)
+                    : const Color(0xFF0F172A),
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Subscribe',
-                style: TextStyle(
+              child: Text(
+                'Select Plan (${plan.priceLabel})',
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
+            ),
+          ),
+              ],
             ),
           ),
         ],

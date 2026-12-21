@@ -43,6 +43,27 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     }
   }
 
+  void _showTopSnackBar(String message, {bool isError = false}) {
+    final topMargin = MediaQuery.of(context).size.height - 150;
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor:
+            isError ? const Color(0xFFDC2626) : const Color(0xFF166534),
+        behavior: SnackBarBehavior.floating,
+        showCloseIcon: true,
+        closeIconColor: Colors.white,
+        margin: EdgeInsets.only(
+          bottom: topMargin > 80 ? topMargin : 80,
+          left: 20,
+          right: 20,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+    );
+  }
+
   Future<void> _handleSubscribe(SubscriptionPlan plan) async {
     setState(() => _selectedPlanId = plan.id);
     try {
@@ -52,25 +73,12 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
       );
       await _handleRefresh();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Activated ${plan.durationLabel} • Invoice ${invoice.invoiceNo} generated!',
-          ),
-          backgroundColor: const Color(0xFF166534),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
+      _showTopSnackBar(
+        'Activated ${plan.durationLabel} • Invoice ${invoice.invoiceNo} generated!',
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Checkout failed: $e'),
-          backgroundColor: Colors.red,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      _showTopSnackBar('Checkout failed: $e', isError: true);
     }
   }
 

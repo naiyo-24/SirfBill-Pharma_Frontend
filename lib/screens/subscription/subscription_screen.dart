@@ -22,6 +22,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   bool _isRefreshing = false;
   ShopSubscriptionModel? _subscription;
   List<SubscriptionInvoiceModel> _liveInvoices = [];
+  List<SubscriptionPlan> _livePlans = [];
 
   @override
   void initState() {
@@ -76,11 +77,17 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   Future<void> _handleRefresh() async {
     setState(() => _isRefreshing = true);
     try {
-      final status = await SubscriptionService.getStatus();
+      final results = await Future.wait([
+        SubscriptionService.getStatus(),
+        SubscriptionService.getPlans(),
+      ]);
       if (!mounted) return;
+      final status = results[0] as SubscriptionStatusResult;
+      final plans = results[1] as List<SubscriptionPlanModel>;
       setState(() {
         _subscription = status.subscription;
         _liveInvoices = status.invoices;
+        _livePlans = plans.map(_mapPlanModel).toList();
       });
     } catch (_) {
       // Keep existing UI state if offline
@@ -89,6 +96,28 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         setState(() => _isRefreshing = false);
       }
     }
+  }
+
+  SubscriptionPlan _mapPlanModel(SubscriptionPlanModel m) {
+    final id = 'plan_${m.code.toLowerCase()}';
+    final badge = m.discountPercent > 0
+        ? (m.code == '12M'
+            ? '${m.discountPercent.toInt()}% OFF • BEST VALUE'
+            : '${m.discountPercent.toInt()}% OFF')
+        : null;
+    return SubscriptionPlan(
+      id: id,
+      durationLabel: m.name,
+      priceLabel: '₹${m.finalAmount.toStringAsFixed(0)}',
+      gstNote: 'Incl. ${m.gstRate.toInt()}% GST',
+      badgeText: badge,
+      isHighlighted: m.code == '12M',
+      features: const [
+        'Full Billing Counter Access',
+        'Lab Test & CRM Modules',
+        'GST-Ready Invoices & Reports',
+      ],
+    );
   }
 
   Future<void> _downloadInvoice(SubscriptionInvoiceModel invoice) async {
@@ -179,6 +208,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                     SubscriptionPricingGrid(
                       isDark: isDark,
                       selectedPlanId: _selectedPlanId,
+                      plans: _livePlans,
                       onSubscribe: _handleSubscribe,
                     ),
                     const SizedBox(height: 20),

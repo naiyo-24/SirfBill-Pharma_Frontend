@@ -112,12 +112,14 @@ class SubscriptionHeaderSection extends StatelessWidget {
 class SubscriptionPricingGrid extends StatelessWidget {
   final bool isDark;
   final String? selectedPlanId;
+  final List<SubscriptionPlan>? plans;
   final ValueChanged<SubscriptionPlan> onSubscribe;
 
   const SubscriptionPricingGrid({
     super.key,
     required this.isDark,
     required this.selectedPlanId,
+    this.plans,
     required this.onSubscribe,
   });
 
@@ -131,10 +133,13 @@ class SubscriptionPricingGrid extends StatelessWidget {
         final double cardWidth =
             (width - (spacing * (columns - 1))) / columns;
 
+        final activePlans =
+            (plans != null && plans!.isNotEmpty) ? plans! : kSubscriptionPlans;
+
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
-          children: kSubscriptionPlans.map((plan) {
+          children: activePlans.map((plan) {
             return SizedBox(
               width: cardWidth,
               child: SubscriptionPlanCard(

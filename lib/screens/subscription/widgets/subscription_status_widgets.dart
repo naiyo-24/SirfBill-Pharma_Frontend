@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../utils/server_time_helper.dart';
 
 class SubscriptionLiveClock extends StatefulWidget {
   final bool isDark;
@@ -18,10 +19,10 @@ class _SubscriptionLiveClockState extends State<SubscriptionLiveClock> {
   @override
   void initState() {
     super.initState();
-    _now = DateTime.now();
+    _now = ServerTimeHelper.nowIst();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
-        setState(() => _now = DateTime.now());
+        setState(() => _now = ServerTimeHelper.nowIst());
       }
     });
   }

@@ -711,10 +711,11 @@ Customer assistance is provided through official support channels:
                                       });
 
                                       try {
-                                        final updateInfo = await WindowsAutoUpdater.checkForUpdate();
+                                        final result = await WindowsAutoUpdater.checkForUpdateDetailed();
                                         if (!mounted) return;
 
-                                        if (updateInfo != null) {
+                                        if (result.isAvailable && result.updateInfo != null) {
+                                          final updateInfo = result.updateInfo!;
                                           setState(() {
                                             _isCheckingUpdate = false;
                                             _updateStatusMessage = 'New update available: v${updateInfo.version}!';
@@ -724,6 +725,12 @@ Customer assistance is provided through official support channels:
                                             // ignore: use_build_context_synchronously
                                             WindowsAutoUpdater.showUpdateDialog(context, updateInfo);
                                           }
+                                        } else if (result.isError) {
+                                          setState(() {
+                                            _isCheckingUpdate = false;
+                                            _updateStatusMessage = result.message;
+                                            _hasUpdateError = true;
+                                          });
                                         } else {
                                           setState(() {
                                             _isCheckingUpdate = false;

@@ -161,7 +161,14 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
           ],
         ],
       ),
-      body: LayoutBuilder(
+      body: RepaintBoundary(
+        child: CustomPaint(
+          painter: _SubscriptionDotGridPainter(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.05)
+                : const Color(0xFFB5DCD1),
+          ),
+          child: LayoutBuilder(
         builder: (context, constraints) {
           final isCompact = constraints.maxWidth < 700;
           return SingleChildScrollView(
@@ -211,7 +218,36 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             ),
           );
         },
+          ),
+        ),
       ),
     );
+  }
+}
+
+class _SubscriptionDotGridPainter extends CustomPainter {
+  final Color color;
+
+  _SubscriptionDotGridPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    const double spacing = 20.0;
+    const double radius = 1.0;
+
+    for (double x = 0; x < size.width; x += spacing) {
+      for (double y = 0; y < size.height; y += spacing) {
+        canvas.drawCircle(Offset(x, y), radius, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SubscriptionDotGridPainter oldDelegate) {
+    return oldDelegate.color != color;
   }
 }

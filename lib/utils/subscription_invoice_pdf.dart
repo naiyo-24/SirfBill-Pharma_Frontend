@@ -19,6 +19,8 @@ class SubscriptionInvoicePdf {
   static Future<void> downloadOrPrint(SubscriptionInvoiceModel invoice) async {
     final logoData = await rootBundle.load('assets/iconn.png');
     final logoImage = pw.MemoryImage(logoData.buffer.asUint8List());
+    final signData = await rootBundle.load('assets/authorized_sign.png');
+    final signImage = pw.MemoryImage(signData.buffer.asUint8List());
     final font = await PdfGoogleFonts.robotoRegular();
     final fontBold = await PdfGoogleFonts.robotoBold();
 
@@ -257,36 +259,108 @@ class SubscriptionInvoicePdf {
               ),
               pw.SizedBox(height: 16),
 
-              // --- Payment Settlement Details ---
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.all(10),
-                decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: _border),
-                  borderRadius: pw.BorderRadius.circular(6),
-                ),
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text(
-                      'PAYMENT SETTLEMENT DETAILS',
-                      style: pw.TextStyle(
-                        fontSize: 8.5,
-                        fontWeight: pw.FontWeight.bold,
-                        color: _emerald,
+              // --- Payment Settlement Details & Authorized Signatory ---
+              pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Expanded(
+                    child: pw.Container(
+                      padding: const pw.EdgeInsets.all(10),
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(color: _border),
+                        borderRadius: pw.BorderRadius.circular(6),
+                      ),
+                      child: pw.Column(
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            'PAYMENT SETTLEMENT DETAILS',
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: _emerald,
+                            ),
+                          ),
+                          pw.SizedBox(height: 6),
+                          pw.Text('Gateway / Mode: ${invoice.paymentGateway}',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text('Transaction / UTR: ${invoice.paymentRef}',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text(
+                              'Settlement Status: ${invoice.settlementStatus}',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text('Timestamp: $purchasedStr',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                        ],
                       ),
                     ),
-                    pw.SizedBox(height: 4),
-                    pw.Text('Gateway / Mode: ${invoice.paymentGateway}',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text('Transaction / UTR: ${invoice.paymentRef}',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text('Settlement Status: ${invoice.settlementStatus}',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text('Timestamp: $purchasedStr',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                  ],
-                ),
+                  ),
+                  pw.SizedBox(width: 12),
+                  pw.Expanded(
+                    child: pw.Container(
+                      padding: const pw.EdgeInsets.all(10),
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(color: _border),
+                        borderRadius: pw.BorderRadius.circular(6),
+                      ),
+                      child: pw.Column(
+                        crossAxisAlignment: pw.CrossAxisAlignment.center,
+                        children: [
+                          pw.Text(
+                            'For Naiyo24 Private Limited',
+                            style: pw.TextStyle(
+                              fontSize: 9,
+                              fontWeight: pw.FontWeight.bold,
+                              color: _slate,
+                            ),
+                          ),
+                          pw.SizedBox(height: 4),
+                          pw.Image(
+                            signImage,
+                            height: 36,
+                            fit: pw.BoxFit.contain,
+                          ),
+                          pw.Divider(color: _border, height: 6),
+                          pw.Text(
+                            'Debasish Baidya',
+                            style: pw.TextStyle(
+                              fontSize: 9,
+                              fontWeight: pw.FontWeight.bold,
+                              color: _slate,
+                            ),
+                          ),
+                          pw.Text(
+                            'Director / Authorized Signatory',
+                            style: const pw.TextStyle(
+                              fontSize: 7.5,
+                              color: _muted,
+                            ),
+                          ),
+                          pw.SizedBox(height: 4),
+                          pw.Container(
+                            padding: const pw.EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: pw.BoxDecoration(
+                              color: _softBg,
+                              border: pw.Border.all(color: _emerald),
+                              borderRadius: pw.BorderRadius.circular(4),
+                            ),
+                            child: pw.Text(
+                              'Verified Official Digital Receipt',
+                              style: pw.TextStyle(
+                                fontSize: 7.5,
+                                fontWeight: pw.FontWeight.bold,
+                                color: _emerald,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
               pw.Spacer(),
 

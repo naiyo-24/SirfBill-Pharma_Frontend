@@ -67,13 +67,15 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
     }
   }
 
-  PopupMenuItem<String> _buildSubscriptionMenuItem() {
+  PopupMenuItem<String> _buildSubscriptionMenuItem(bool isDark) {
     final days = _subscriptionDaysLeft;
+    final greenColor =
+        isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
+    final amberColor =
+        isDark ? const Color(0xFFFBBF24) : const Color(0xFFD97706);
     final Color color = days == null
-        ? const Color(0xFF166534)
-        : (days == 0
-            ? Colors.red
-            : (days <= 7 ? const Color(0xFFD97706) : const Color(0xFF166534)));
+        ? greenColor
+        : (days == 0 ? Colors.red : (days <= 7 ? amberColor : greenColor));
     final String label = days == null
         ? 'Subscription'
         : (days == 0 ? 'Subscription (Expired)' : 'Subscription (${days}d left)');
@@ -791,7 +793,7 @@ const _DashboardLiveClock(isMobile: false),
                     }
                   },
                   itemBuilder: (context) => [
-                    _buildSubscriptionMenuItem(),
+                    _buildSubscriptionMenuItem(isDark),
                     const PopupMenuItem(
                       value: 'logout',
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1069,7 +1071,7 @@ child: const _DashboardLiveClock(isMobile: true),
                         }
                       },
                       itemBuilder: (context) => [
-                        _buildSubscriptionMenuItem(),
+                        _buildSubscriptionMenuItem(isDark),
                         const PopupMenuItem(
                           value: 'logout',
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),

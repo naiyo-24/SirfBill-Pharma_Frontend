@@ -81,17 +81,28 @@ class GstFilingSupportDesk extends StatelessWidget {
               ),
               OutlinedButton.icon(
                 onPressed: _openDialer,
-                icon: const Icon(Icons.call_rounded,
-                    size: 16, color: Color(0xFF166534)),
-                label: const Text(
+                icon: Icon(
+                  Icons.call_rounded,
+                  size: 16,
+                  color: isDark
+                      ? const Color(0xFF4ADE80)
+                      : const Color(0xFF166534),
+                ),
+                label: Text(
                   'Call: +91 8100463128',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF166534),
+                    color: isDark
+                        ? const Color(0xFF4ADE80)
+                        : const Color(0xFF166534),
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Color(0xFF166534)),
+                  side: BorderSide(
+                    color: isDark
+                        ? const Color(0xFF4ADE80)
+                        : const Color(0xFF166534),
+                  ),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   shape: RoundedRectangleBorder(

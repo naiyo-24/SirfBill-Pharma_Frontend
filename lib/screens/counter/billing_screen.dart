@@ -1904,7 +1904,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                               ),
                             ),
                             Text(
-                              'Create a new invoice, search medicines and add to cart',
+                              'Create A New Invoice, Search Medicines And Add To Cart',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

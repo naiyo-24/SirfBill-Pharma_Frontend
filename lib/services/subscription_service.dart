@@ -146,19 +146,9 @@ class SubscriptionService {
         .toList();
   }
 
-  /// Temporary helper: uses logged-in shop_id, or falls back to 'test_shop_1'
-  /// while testing unauthenticated (TODO: remove fallback when auth is wired).
-  static Future<String> _resolveShopId() async {
-    try {
-      return await InventoryService.getShopId();
-    } catch (_) {
-      return 'test_shop_1';
-    }
-  }
-
   /// Fetches current shop subscription status and GST invoice history.
   static Future<SubscriptionStatusResult> getStatus() async {
-    final shopId = await _resolveShopId();
+    final shopId = await InventoryService.getShopId();
     final response = await ApiClient().dio.get(
       '/api/subscription/status',
       queryParameters: {'shop_id': shopId},
@@ -186,7 +176,7 @@ class SubscriptionService {
     required String paymentRef,
     String paymentGateway = 'RAZORPAY',
   }) async {
-    final shopId = await _resolveShopId();
+    final shopId = await InventoryService.getShopId();
     final response = await ApiClient().dio.post(
       '/api/subscription/checkout',
       data: {

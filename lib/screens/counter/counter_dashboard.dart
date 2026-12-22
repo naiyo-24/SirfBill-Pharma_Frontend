@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import '../../utils/server_time_helper.dart';
 import '../../services/subscription_service.dart';
+import '../subscription/widgets/subscription_dialogs.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -36,16 +37,31 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
 
   AppLifecycleListener? _lifecycleListener;
   int? _subscriptionDaysLeft;
+  static bool _renewalReminderShownThisSession = false;
 
   Future<void> _loadSubscriptionDays() async {
     try {
       final status = await SubscriptionService.getStatus();
-      if (!mounted || status.subscription == null) return;
-      final days = status.subscription!.endsAtIst
-          .difference(ServerTimeHelper.nowIst())
-          .inDays
-          .clamp(0, 9999);
-      setState(() => _subscriptionDaysLeft = days);
+      if (!mounted) return;
+      final sub = status.subscription;
+      final days = sub != null
+          ? sub.endsAtIst
+              .difference(ServerTimeHelper.nowIst())
+              .inDays
+              .clamp(0, 9999)
+          : 0;
+      setState(() => _subscriptionDaysLeft = sub != null ? days : null);
+
+      if (!_renewalReminderShownThisSession && (sub == null || days <= 7)) {
+        _renewalReminderShownThisSession = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          SubscriptionDialogs.showRenewalReminder(
+            context,
+            onPay: () => context.go('/subscription'),
+          );
+        });
+      }
     } catch (_) {
       // Ignore if offline
     }

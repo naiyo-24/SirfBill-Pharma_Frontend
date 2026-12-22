@@ -9,6 +9,7 @@ import '../../services/subscription_service.dart';
 import '../../utils/server_time_helper.dart';
 import '../../utils/subscription_invoice_pdf.dart';
 import 'widgets/subscription_app_bar.dart';
+import 'widgets/subscription_dialogs.dart';
 import 'widgets/subscription_pricing_widgets.dart';
 import 'widgets/subscription_status_widgets.dart';
 
@@ -45,27 +46,6 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     }
   }
 
-  void _showTopSnackBar(String message, {bool isError = false}) {
-    final topMargin = MediaQuery.of(context).size.height - 150;
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor:
-            isError ? const Color(0xFFDC2626) : const Color(0xFF166534),
-        behavior: SnackBarBehavior.floating,
-        showCloseIcon: true,
-        closeIconColor: Colors.white,
-        margin: EdgeInsets.only(
-          bottom: topMargin > 80 ? topMargin : 80,
-          left: 20,
-          right: 20,
-        ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    );
-  }
-
   Future<void> _handleSubscribe(SubscriptionPlan plan) async {
     setState(() => _selectedPlanId = plan.id);
     try {
@@ -75,12 +55,18 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
       );
       await _handleRefresh();
       if (!mounted) return;
-      _showTopSnackBar(
-        'Activated ${plan.durationLabel} • Invoice ${invoice.invoiceNo} generated!',
+      await SubscriptionDialogs.showPaymentSuccess(
+        context,
+        invoice: invoice,
+        onDownloadInvoice: () => _downloadInvoice(invoice),
       );
     } catch (e) {
       if (!mounted) return;
-      _showTopSnackBar('Checkout failed: $e', isError: true);
+      await SubscriptionDialogs.showPaymentFailed(
+        context,
+        error: e.toString(),
+        onRetry: () => _handleSubscribe(plan),
+      );
     }
   }
 

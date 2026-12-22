@@ -41,7 +41,7 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
     try {
       final settings = await ShopSettingsService.getSettings();
       final gst = settings['gst_number']?.toString() ?? '';
-      if (gst.isNotEmpty && mounted) {
+      if (mounted) {
         setState(() {
           _gstNumberController.text = gst.toUpperCase();
         });

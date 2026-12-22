@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 import '../../utils/server_time_helper.dart';
+import '../../services/subscription_service.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -34,10 +35,58 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
   bool _isSidebarExpanded = true;
 
   AppLifecycleListener? _lifecycleListener;
+  int? _subscriptionDaysLeft;
+
+  Future<void> _loadSubscriptionDays() async {
+    try {
+      final status = await SubscriptionService.getStatus();
+      if (!mounted || status.subscription == null) return;
+      final days = status.subscription!.endsAtIst
+          .difference(ServerTimeHelper.nowIst())
+          .inDays
+          .clamp(0, 9999);
+      setState(() => _subscriptionDaysLeft = days);
+    } catch (_) {
+      // Ignore if offline
+    }
+  }
+
+  PopupMenuItem<String> _buildSubscriptionMenuItem() {
+    final days = _subscriptionDaysLeft;
+    final Color color = days == null
+        ? const Color(0xFF166534)
+        : (days == 0
+            ? Colors.red
+            : (days <= 7 ? const Color(0xFFD97706) : const Color(0xFF166534)));
+    final String label = days == null
+        ? 'Subscription'
+        : (days == 0 ? 'Subscription (Expired)' : 'Subscription (${days}d left)');
+
+    return PopupMenuItem<String>(
+      value: 'subscription',
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.workspace_premium_rounded, size: 18, color: color),
+          const SizedBox(width: 10),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   void initState() {
     super.initState();
+    _loadSubscriptionDays();
 
 
     HardwareKeyboard.instance.addHandler(_handleKeyEvent);
@@ -439,7 +488,7 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
             ),
             SizedBox(width: isDesktop ? 12 : 8),
             SizedBox(
-              height: isDesktop ? 46 : 30,
+              height: isDeskop ? 46 : 30,
               width: isDesktop ? 130 : 90,
               child: OverflowBox(
                 maxHeight: isDesktop ? 135 : 88,
@@ -726,26 +775,7 @@ const _DashboardLiveClock(isMobile: false),
                     }
                   },
                   itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'subscription',
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.workspace_premium_rounded,
-                              size: 18, color: Color(0xFF166534)),
-                          SizedBox(width: 10),
-                          Text(
-                            'Subscription',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF166534),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    _buildSubscriptionMenuItem(),
                     const PopupMenuItem(
                       value: 'logout',
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1007,7 +1037,9 @@ child: const _DashboardLiveClock(isMobile: true),
                         ),
                       ),
                       onSelected: (value) async {
-                        if (value == 'logout') {
+                        if (value == 'subscription') {
+                          context.go('/subscription');
+                        } else if (value == 'logout') {
                           final shouldLogout =
                               await LogoutConfirmationDialog.show(context);
                           if (shouldLogout && context.mounted) {
@@ -1021,6 +1053,7 @@ child: const _DashboardLiveClock(isMobile: true),
                         }
                       },
                       itemBuilder: (context) => [
+                        _buildSubscriptionMenuItem(),
                         const PopupMenuItem(
                           value: 'logout',
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),

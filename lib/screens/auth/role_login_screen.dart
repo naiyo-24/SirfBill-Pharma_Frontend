@@ -83,15 +83,21 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
       if (widget.roleName == 'Billing Counter' && !userId.contains('counter')) {
         isValidRole = false;
         errorMsg = 'Unauthorized: Only Counter admins can access this module.';
-      } else if (widget.roleName == 'CRM' && !userId.contains('crm')) {
+      } else if (widget.roleName == 'CRM' &&
+          !userId.contains('crm') &&
+          !userId.contains('counter')) {
         isValidRole = false;
-        errorMsg = 'Unauthorized: Only CRM admins can access this module.';
-      } else if (widget.roleName == 'Lab Test' && !userId.contains('lab')) {
+        errorMsg = 'Unauthorized: Only CRM or Counter admins can access this module.';
+      } else if (widget.roleName == 'Lab Test' &&
+          !userId.contains('lab') &&
+          !userId.contains('counter')) {
         isValidRole = false;
-        errorMsg = 'Unauthorized: Only Lab admins can access this module.';
-      } else if (widget.roleName == 'Subscription' && !userId.contains('subscription')) {
+        errorMsg = 'Unauthorized: Only Lab or Counter admins can access this module.';
+      } else if (widget.roleName == 'Subscription' &&
+          !userId.contains('subscription') &&
+          !userId.contains('counter')) {
         isValidRole = false;
-        errorMsg = 'Unauthorized: Only Subscription admins can access this module.';
+        errorMsg = 'Unauthorized: Only Subscription or Counter admins can access this module.';
       }
 
       if (!isValidRole) {

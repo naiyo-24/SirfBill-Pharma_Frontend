@@ -27,6 +27,40 @@ class GstFilingSupportDesk extends StatelessWidget {
     final subColor =
         isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
 
+    final whatsappBtn = ElevatedButton.icon(
+      onPressed: _openWhatsApp,
+      icon: const Icon(Icons.chat_rounded, size: 16),
+      label: const Text('WhatsApp Inquiry', overflow: TextOverflow.ellipsis),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF16A34A),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+
+    final callColor =
+        isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
+    final callBtn = OutlinedButton.icon(
+      onPressed: _openDialer,
+      icon: Icon(Icons.call_rounded, size: 16, color: callColor),
+      label: Text(
+        'Call: +91 8100463128',
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontWeight: FontWeight.w700, color: callColor),
+      ),
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: callColor),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -35,84 +69,74 @@ class GstFilingSupportDesk extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: borderColor),
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 16,
-        runSpacing: 12,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Need Help? SirfBill GST Filing Desk',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: titleColor,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                'Reach Out To Our Tax Experts For GST Return Filing, Bill Upload Help, Or General Enquiries.',
-                style: TextStyle(fontSize: 12, color: subColor),
-              ),
-            ],
-          ),
-          Wrap(
-            spacing: 10,
-            runSpacing: 8,
-            children: [
-              ElevatedButton.icon(
-                onPressed: _openWhatsApp,
-                icon: const Icon(Icons.chat_rounded, size: 16),
-                label: const Text('WhatsApp Inquiry'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: _openDialer,
-                icon: Icon(
-                  Icons.call_rounded,
-                  size: 16,
-                  color: isDark
-                      ? const Color(0xFF4ADE80)
-                      : const Color(0xFF166534),
-                ),
-                label: Text(
-                  'Call: +91 8100463128',
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isMobile = constraints.maxWidth < 600;
+          if (isMobile) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Need Help? SirfBill GST Filing Desk',
                   style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: isDark
-                        ? const Color(0xFF4ADE80)
-                        : const Color(0xFF166534),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: titleColor,
                   ),
                 ),
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(
-                    color: isDark
-                        ? const Color(0xFF4ADE80)
-                        : const Color(0xFF166534),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                const SizedBox(height: 4),
+                Text(
+                  'Reach Out To Our Tax Experts For GST Return Filing, Bill Upload Help, Or General Enquiries.',
+                  style: TextStyle(fontSize: 12, color: subColor),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(child: whatsappBtn),
+                    const SizedBox(width: 10),
+                    Expanded(child: callBtn),
+                  ],
+                ),
+              ],
+            );
+          }
+
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Need Help? SirfBill GST Filing Desk',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: titleColor,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Reach Out To Our Tax Experts For GST Return Filing, Bill Upload Help, Or General Enquiries.',
+                      style: TextStyle(fontSize: 12, color: subColor),
+                    ),
+                  ],
                 ),
               ),
+              const SizedBox(width: 16),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  whatsappBtn,
+                  const SizedBox(width: 10),
+                  callBtn,
+                ],
+              ),
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }

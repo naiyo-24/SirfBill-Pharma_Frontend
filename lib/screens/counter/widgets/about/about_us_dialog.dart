@@ -149,7 +149,7 @@ class _AboutUsDialogState extends State<AboutUsDialog> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(isDesktop ? 10 : 8),
                           child: Image.asset(
-                            'assets/icon.png',
+                            'assets/iconn.png',
                             height: isDesktop ? 48 : 38,
                             width: isDesktop ? 48 : 38,
                             fit: BoxFit.contain,
@@ -466,9 +466,9 @@ class _AboutUsDialogState extends State<AboutUsDialog> {
                           _buildContactRow(
                             icon: Icons.email_rounded,
                             label: 'Support Email',
-                            value: 'services.naiyo@gmail.com',
+                            value: 'naiyooffice@gmail.com',
                             isLink: true,
-                            onTap: () => _launchUrl('mailto:services.naiyo@gmail.com'),
+                            onTap: () => _launchUrl('mailto:naiyooffice@gmail.com'),
                             textColor: textColor,
                             subtitleColor: subtitleColor,
                           ),
@@ -476,9 +476,9 @@ class _AboutUsDialogState extends State<AboutUsDialog> {
                           _buildContactRow(
                             icon: Icons.headset_mic_rounded,
                             label: 'Customer Support',
-                            value: '+91 6289171798',
+                            value: '+91 8100463128',
                             isLink: true,
-                            onTap: () => _launchUrl('tel:+916289171798'),
+                            onTap: () => _launchUrl('tel:+918100463128'),
                             textColor: textColor,
                             subtitleColor: subtitleColor,
                           ),
@@ -531,7 +531,7 @@ Customer phone numbers, addresses, and purchase histories are collected solely f
 4. Security & Encryption
 Communications between SirfBill and server backends are strictly encrypted with TLS/SSL protocols. 
 
-For inquiries regarding data privacy, please contact: services.naiyo@gmail.com.
+For inquiries regarding data privacy, please contact: naiyooffice@gmail.com.
 ''',
                               ),
                               child: const Padding(
@@ -575,8 +575,8 @@ NAIYO24 PVT. LTD. regularly issues software updates for performance, security, a
 
 4. Support & Service
 Customer assistance is provided through official support channels:
-- Email: services.naiyo@gmail.com
-- Hotline: +91 6289171798
+- Email: naiyooffice@gmail.com
+- Hotline: +91 8100463128
 - Website: www.naiyo24.com
 ''',
                               ),

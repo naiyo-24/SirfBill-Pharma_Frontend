@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../services/auth_service.dart';
 import 'subscription_status_widgets.dart';
 
 // --- Responsive AppBar for Subscription Screen ---
@@ -22,6 +23,13 @@ class SubscriptionAppBar extends StatelessWidget
 
   @override
   Size get preferredSize => Size.fromHeight(isMobile ? 64 : 88);
+
+  Future<void> _handleLogout(BuildContext context) async {
+    await AuthService.logout();
+    if (context.mounted) {
+      context.go('/dashboard');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +96,7 @@ class SubscriptionAppBar extends StatelessWidget
         if (isMobile)
           IconButton(
             tooltip: 'Logout',
-            onPressed: () => context.go('/dashboard'),
+            onPressed: () => _handleLogout(context),
             icon: const Icon(Icons.logout_rounded, color: Colors.red),
           )
         else ...[
@@ -96,7 +104,7 @@ class SubscriptionAppBar extends StatelessWidget
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 22),
             child: OutlinedButton.icon(
-              onPressed: () => context.go('/dashboard'),
+              onPressed: () => _handleLogout(context),
               icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
               label: const Text(
                 'Logout',

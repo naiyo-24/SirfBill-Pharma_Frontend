@@ -497,7 +497,7 @@ class SubscriptionInvoicePdf {
               pw.Divider(color: _border),
               pw.Center(
                 child: pw.Text(
-                  'This is an official computer-generated Tax Invoice and software entitlement challan issued by Naiyo24 Private Limited under GSTIN: ${invoice.companyGstin}.\n'
+                  'This is an official computer-generated Tax Invoice and software entitlement challan issued by Incorvia Finance under GSTIN: ${invoice.companyGstin}.\n'
                   'Issued in accordance with the provisions of the Central Goods and Services Tax Act, 2017 and the Information Technology Act.',
                   textAlign: pw.TextAlign.center,
                   style: const pw.TextStyle(fontSize: 7.5, color: _muted),

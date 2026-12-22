@@ -488,7 +488,7 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
             ),
             SizedBox(width: isDesktop ? 12 : 8),
             SizedBox(
-              height: isDeskop ? 46 : 30,
+              height: isDesktop ? 46 : 30,
               width: isDesktop ? 130 : 90,
               child: OverflowBox(
                 maxHeight: isDesktop ? 135 : 88,

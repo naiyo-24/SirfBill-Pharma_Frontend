@@ -451,7 +451,8 @@ class SubscriptionInvoicePdf {
                 width: double.infinity,
                 padding: const pw.EdgeInsets.all(10),
                 decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: _border),
+                  color: _softBg,
+                  border: pw.Border.all(color: _emerald),
                   borderRadius: pw.BorderRadius.circular(6),
                 ),
                 child: pw.Column(
@@ -468,15 +469,24 @@ class SubscriptionInvoicePdf {
                     pw.SizedBox(height: 4),
                     pw.Text(
                       '• Subscription fees once paid are non-refundable after license activation.',
-                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                      style: pw.TextStyle(
+                          fontSize: 8,
+                          fontWeight: pw.FontWeight.bold,
+                          color: _slate),
                     ),
                     pw.Text(
                       '• The SaaS license is valid only for the subscribed duration and registered shop account.',
-                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                      style: pw.TextStyle(
+                          fontSize: 8,
+                          fontWeight: pw.FontWeight.bold,
+                          color: _slate),
                     ),
                     pw.Text(
                       '• All disputes are subject to Kolkata, West Bengal jurisdiction.',
-                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                      style: pw.TextStyle(
+                          fontSize: 8,
+                          fontWeight: pw.FontWeight.bold,
+                          color: _slate),
                     ),
                   ],
                 ),
@@ -484,6 +494,7 @@ class SubscriptionInvoicePdf {
               pw.Spacer(),
 
               // --- Statutory Declaration & Footer ---
+              pw.Divider(color: _border),
               pw.Center(
                 child: pw.Text(
                   'This is an official computer-generated Tax Invoice and software entitlement challan issued by Naiyo24 Private Limited under GSTIN: ${invoice.companyGstin}.\n'
@@ -492,8 +503,7 @@ class SubscriptionInvoicePdf {
                   style: const pw.TextStyle(fontSize: 7.5, color: _muted),
                 ),
               ),
-              pw.SizedBox(height: 6),
-              pw.Divider(color: _border),
+              pw.SizedBox(height: 4),
               pw.Center(
                 child: pw.Text(
                   'Developed By Naiyo24 Pvt. Ltd. Powered By Incorvia Finance.',

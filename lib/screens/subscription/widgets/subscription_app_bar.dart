@@ -68,65 +68,74 @@ class SubscriptionAppBar extends StatelessWidget
         ),
       ),
       actions: [
-        if (!isMobile) ...[
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: SubscriptionLiveClock(isDark: isDark),
-          ),
-          const SizedBox(width: 8),
-        ],
-        IconButton(
-          tooltip: 'Refresh',
-          onPressed: isRefreshing ? null : onRefresh,
-          icon: isRefreshing
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Icon(
-                  Icons.refresh_rounded,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!isMobile) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: SubscriptionLiveClock(isDark: isDark),
+                ),
+                const SizedBox(width: 8),
+              ],
+              IconButton(
+                tooltip: 'Refresh',
+                onPressed: isRefreshing ? null : onRefresh,
+                icon: isRefreshing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Icon(
+                        Icons.refresh_rounded,
+                        color: isDark ? Colors.white : const Color(0xFF1E293B),
+                      ),
+              ),
+              IconButton(
+                onPressed: onToggleTheme,
+                icon: Icon(
+                  isDark ? Icons.light_mode : Icons.dark_mode,
                   color: isDark ? Colors.white : const Color(0xFF1E293B),
                 ),
-        ),
-        IconButton(
-          onPressed: onToggleTheme,
-          icon: Icon(
-            isDark ? Icons.light_mode : Icons.dark_mode,
-            color: isDark ? Colors.white : const Color(0xFF1E293B),
+              ),
+              if (isMobile)
+                IconButton(
+                  tooltip: 'Logout',
+                  onPressed: () => _handleLogout(context),
+                  icon: const Icon(Icons.logout_rounded, color: Colors.red),
+                )
+              else ...[
+                const SizedBox(width: 6),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 22),
+                  child: OutlinedButton.icon(
+                    onPressed: () => _handleLogout(context),
+                    icon: const Icon(Icons.logout_rounded,
+                        size: 16, color: Colors.red),
+                    label: const Text(
+                      'Logout',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.red,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: Colors.red),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+              ],
+            ],
           ),
         ),
-        if (isMobile)
-          IconButton(
-            tooltip: 'Logout',
-            onPressed: () => _handleLogout(context),
-            icon: const Icon(Icons.logout_rounded, color: Colors.red),
-          )
-        else ...[
-          const SizedBox(width: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 22),
-            child: OutlinedButton.icon(
-              onPressed: () => _handleLogout(context),
-              icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
-              label: const Text(
-                'Logout',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.red,
-                ),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Colors.red),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-        ],
       ],
     );
   }

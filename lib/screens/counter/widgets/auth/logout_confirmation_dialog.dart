@@ -50,7 +50,7 @@ class LogoutConfirmationDialog extends StatelessWidget {
       content: SizedBox(
         width: 380,
         child: Text(
-          'Are you sure you want to log out? Any unsaved billing data on this counter will be cleared.',
+          'Are You Sure You Want To Log Out?',
           style: TextStyle(
             fontSize: 13,
             height: 1.4,

@@ -474,6 +474,26 @@ class _BillCustomizationScreenState
                         ),
                       ),
                       const SizedBox(width: 8),
+                      IconButton(
+                        tooltip: 'Refresh Settings',
+                        onPressed: () {
+                          ref.invalidate(settingsProvider);
+                          setState(() => _previewBytes = null);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Refreshing shop settings...'),
+                              duration: Duration(seconds: 1),
+                            ),
+                          );
+                        },
+                        icon: Icon(
+                          Icons.refresh_rounded,
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : const Color(0xFF475569),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
                       ElevatedButton.icon(
                         onPressed: _isSaving ? null : _saveSettings,
                         icon: _isSaving

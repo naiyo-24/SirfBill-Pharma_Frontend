@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../services/auth_service.dart';
+import '../../counter/widgets/auth/logout_confirmation_dialog.dart';
 import 'subscription_status_widgets.dart';
 
 // --- Responsive AppBar for Subscription Screen ---
@@ -25,6 +26,8 @@ class SubscriptionAppBar extends StatelessWidget
   Size get preferredSize => Size.fromHeight(isMobile ? 64 : 88);
 
   Future<void> _handleLogout(BuildContext context) async {
+    final shouldLogout = await LogoutConfirmationDialog.show(context);
+    if (!shouldLogout || !context.mounted) return;
     await AuthService.logout();
     if (context.mounted) {
       context.go('/dashboard');

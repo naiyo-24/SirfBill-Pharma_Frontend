@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../config/api_client.dart';
 import '../../providers/theme_provider.dart';
+import '../../services/inventory_service.dart';
 import '../../services/subscription_service.dart';
 import '../../utils/server_time_helper.dart';
 import '../../utils/subscription_invoice_pdf.dart';
@@ -129,7 +131,23 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   }
 
   Future<void> _downloadInvoice(SubscriptionInvoiceModel invoice) async {
-    await SubscriptionInvoicePdf.downloadOrPrint(invoice);
+    Map<String, dynamic>? shopDetails;
+    try {
+      final shopId = await InventoryService.getShopId();
+      final res = await ApiClient().dio.get(
+        '/api/admin/shop-settings/',
+        queryParameters: {'tenant_id': shopId, 'shop_id': shopId},
+      );
+      if (res.data is Map) {
+        shopDetails = Map<String, dynamic>.from(res.data as Map);
+      }
+    } catch (_) {
+      // Fallback to default subscriber label if shop settings unavailable
+    }
+    await SubscriptionInvoicePdf.downloadOrPrint(
+      invoice,
+      shopDetails: shopDetails,
+    );
   }
 
   Future<void> _openWhatsApp() async {

@@ -16,7 +16,10 @@ class SubscriptionInvoicePdf {
   static const PdfColor _softBg = PdfColor.fromInt(0xFFF0FDF4);
 
   /// Generates and opens/downloads the A4 GST Tax Invoice PDF.
-  static Future<void> downloadOrPrint(SubscriptionInvoiceModel invoice) async {
+  static Future<void> downloadOrPrint(
+    SubscriptionInvoiceModel invoice, {
+    Map<String, dynamic>? shopDetails,
+  }) async {
     final logoData = await rootBundle.load('assets/iconn.png');
     final logoImage = pw.MemoryImage(logoData.buffer.asUint8List());
     final signData = await rootBundle.load('assets/authorized_sign.png');
@@ -162,44 +165,123 @@ class SubscriptionInvoicePdf {
               pw.SizedBox(height: 14),
 
               // --- Billed By / Billed To ---
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.all(12),
-                decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: _border),
-                  borderRadius: pw.BorderRadius.circular(6),
-                ),
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text(
-                      'BILLED BY (SERVICE PROVIDER)',
-                      style: pw.TextStyle(
-                        fontSize: 8.5,
-                        fontWeight: pw.FontWeight.bold,
-                        color: _emerald,
+              pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Expanded(
+                    child: pw.Container(
+                      padding: const pw.EdgeInsets.all(12),
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(color: _border),
+                        borderRadius: pw.BorderRadius.circular(6),
+                      ),
+                      child: pw.Column(
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            'BILLED BY (SERVICE PROVIDER)',
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: _emerald,
+                            ),
+                          ),
+                          pw.SizedBox(height: 4),
+                          pw.Text(
+                            'Incorvia Finance',
+                            style: pw.TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: pw.FontWeight.bold,
+                                color: _slate),
+                          ),
+                          pw.Text('Platform: SirfBill Pharma',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text('GSTIN: ${invoice.companyGstin}',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text(
+                              'Address: 1/30B, Chittaranjan Colony, Baghajatin Colony, Kolkata - 700032',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                          pw.Text(
+                              'Phone: +91 6289171798 | Email: naiyooffice@gmail.com',
+                              style: const pw.TextStyle(fontSize: 8.5)),
+                        ],
                       ),
                     ),
-                    pw.SizedBox(height: 4),
-                    pw.Text(
-                      'Incorvia Finance',
-                      style: pw.TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: pw.FontWeight.bold,
-                          color: _slate),
+                  ),
+                  pw.SizedBox(width: 12),
+                  pw.Expanded(
+                    child: pw.Container(
+                      padding: const pw.EdgeInsets.all(12),
+                      decoration: pw.BoxDecoration(
+                        border: pw.Border.all(color: _border),
+                        borderRadius: pw.BorderRadius.circular(6),
+                      ),
+                      child: pw.Column(
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            'BILLED TO',
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: _emerald,
+                            ),
+                          ),
+                          pw.SizedBox(height: 4),
+                          pw.Text(
+                            (shopDetails?['shop_name']
+                                        ?.toString()
+                                        .trim()
+                                        .isNotEmpty ==
+                                    true)
+                                ? shopDetails!['shop_name'].toString().trim()
+                                : 'SirfBill Pharma Subscriber',
+                            style: pw.TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: pw.FontWeight.bold,
+                                color: _slate),
+                          ),
+                          if (shopDetails?['address']
+                                  ?.toString()
+                                  .trim()
+                                  .isNotEmpty ==
+                              true)
+                            pw.Text(
+                              'Address: ${shopDetails!['address'].toString().trim()}',
+                              style: const pw.TextStyle(fontSize: 8.5),
+                            ),
+                          if (shopDetails?['phone']
+                                  ?.toString()
+                                  .trim()
+                                  .isNotEmpty ==
+                              true)
+                            pw.Text(
+                              'Phone: ${shopDetails!['phone'].toString().trim()}',
+                              style: const pw.TextStyle(fontSize: 8.5),
+                            ),
+                          if (shopDetails?['email']
+                                  ?.toString()
+                                  .trim()
+                                  .isNotEmpty ==
+                              true)
+                            pw.Text(
+                              'Email: ${shopDetails!['email'].toString().trim()}',
+                              style: const pw.TextStyle(fontSize: 8.5),
+                            ),
+                          if (shopDetails?['gst_number']
+                                  ?.toString()
+                                  .trim()
+                                  .isNotEmpty ==
+                              true)
+                            pw.Text(
+                              'GSTIN: ${shopDetails!['gst_number'].toString().trim()}',
+                              style: const pw.TextStyle(fontSize: 8.5),
+                            ),
+                        ],
+                      ),
                     ),
-                    pw.Text('Platform: SirfBill Pharma',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text('GSTIN: ${invoice.companyGstin}',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text(
-                        'Address: 1/30B, Chittaranjan Colony, Baghajatin Colony, Kolkata - 700032',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                    pw.Text(
-                        'Phone: +91 6289171798 | Email: naiyooffice@gmail.com',
-                        style: const pw.TextStyle(fontSize: 8.5)),
-                  ],
-                ),
+                  ),
+                ],
               ),
               pw.SizedBox(height: 14),
 

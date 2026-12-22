@@ -444,9 +444,55 @@ class SubscriptionInvoicePdf {
                   ),
                 ],
               ),
+              pw.SizedBox(height: 12),
+
+              // --- Terms & Conditions ---
+              pw.Container(
+                width: double.infinity,
+                padding: const pw.EdgeInsets.all(10),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: _border),
+                  borderRadius: pw.BorderRadius.circular(6),
+                ),
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    pw.Text(
+                      'TERMS & CONDITIONS',
+                      style: pw.TextStyle(
+                        fontSize: 8.5,
+                        fontWeight: pw.FontWeight.bold,
+                        color: _emerald,
+                      ),
+                    ),
+                    pw.SizedBox(height: 4),
+                    pw.Text(
+                      '• Subscription fees once paid are non-refundable after license activation.',
+                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                    ),
+                    pw.Text(
+                      '• The SaaS license is valid only for the subscribed duration and registered shop account.',
+                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                    ),
+                    pw.Text(
+                      '• All disputes are subject to Kolkata, West Bengal jurisdiction.',
+                      style: const pw.TextStyle(fontSize: 8, color: _muted),
+                    ),
+                  ],
+                ),
+              ),
               pw.Spacer(),
 
-              // --- Footer ---
+              // --- Statutory Declaration & Footer ---
+              pw.Center(
+                child: pw.Text(
+                  'This is an official computer-generated Tax Invoice and software entitlement challan issued by Naiyo24 Private Limited under GSTIN: ${invoice.companyGstin}.\n'
+                  'Issued in accordance with the provisions of the Central Goods and Services Tax Act, 2017 and the Information Technology Act.',
+                  textAlign: pw.TextAlign.center,
+                  style: const pw.TextStyle(fontSize: 7.5, color: _muted),
+                ),
+              ),
+              pw.SizedBox(height: 6),
               pw.Divider(color: _border),
               pw.Center(
                 child: pw.Text(

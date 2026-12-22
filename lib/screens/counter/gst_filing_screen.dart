@@ -282,8 +282,10 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
               // Top Header & Highlight Banner
               GstFilingHeaderBanner(
                 isDark: isDark,
-                onRefresh: () =>
-                    ref.read(gstFilingsProvider.notifier).refresh(),
+                onRefresh: () {
+                  ref.read(gstFilingsProvider.notifier).refresh();
+                  _prefillShopGst();
+                },
               ),
               const SizedBox(height: 20),
 

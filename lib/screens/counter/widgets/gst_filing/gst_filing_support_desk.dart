@@ -30,7 +30,10 @@ class GstFilingSupportDesk extends StatelessWidget {
     final whatsappBtn = ElevatedButton.icon(
       onPressed: _openWhatsApp,
       icon: const Icon(Icons.chat_rounded, size: 16),
-      label: const Text('WhatsApp Inquiry', overflow: TextOverflow.ellipsis),
+      label: const FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text('WhatsApp Inquiry'),
+      ),
       style: ElevatedButton.styleFrom(
         backgroundColor: const Color(0xFF16A34A),
         foregroundColor: Colors.white,
@@ -47,10 +50,12 @@ class GstFilingSupportDesk extends StatelessWidget {
     final callBtn = OutlinedButton.icon(
       onPressed: _openDialer,
       icon: Icon(Icons.call_rounded, size: 16, color: callColor),
-      label: Text(
-        'Call: +91 8100463128',
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontWeight: FontWeight.w700, color: callColor),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          'Call: +91 8100463128',
+          style: TextStyle(fontWeight: FontWeight.w700, color: callColor),
+        ),
       ),
       style: OutlinedButton.styleFrom(
         side: BorderSide(color: callColor),

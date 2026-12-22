@@ -49,7 +49,7 @@ class BillingHeaderWidget extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Create a new invoice, search medicines and add to cart',
+                        'Create A New Invoice, Search Medicines And Add To Cart',
                         style: TextStyle(
                           fontSize: 12,
                           color: Theme.of(context).brightness == Brightness.dark ? Colors.grey[400] : const Color(0xFF64748B),

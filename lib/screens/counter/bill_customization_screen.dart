@@ -464,7 +464,7 @@ class _BillCustomizationScreenState
                                       fontSize: isDesktop ? 12 : 11,
                                       color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                                     ),
-                                    maxLines: 1,
+                                    maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ],

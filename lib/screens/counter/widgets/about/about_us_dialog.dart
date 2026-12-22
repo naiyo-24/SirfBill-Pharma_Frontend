@@ -534,18 +534,18 @@ Communications between SirfBill and server backends are strictly encrypted with 
 For inquiries regarding data privacy, please contact: naiyooffice@gmail.com.
 ''',
                               ),
-                              child: const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8),
                                 child: Row(
                                   children: [
-                                    Icon(Icons.privacy_tip_outlined, size: 16, color: primaryGreen),
-                                    SizedBox(width: 8),
+                                    Icon(Icons.privacy_tip_outlined, size: 16, color: isDark ? const Color(0xFF4ADE80) : primaryGreen),
+                                    const SizedBox(width: 8),
                                     Text(
                                       'Privacy Policy',
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: primaryGreen,
+                                        color: isDark ? const Color(0xFF4ADE80) : primaryGreen,
                                       ),
                                     ),
                                   ],
@@ -580,18 +580,18 @@ Customer assistance is provided through official support channels:
 - Website: www.naiyo24.com
 ''',
                               ),
-                              child: const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8),
                                 child: Row(
                                   children: [
-                                    Icon(Icons.gavel_rounded, size: 16, color: primaryGreen),
-                                    SizedBox(width: 8),
+                                    Icon(Icons.gavel_rounded, size: 16, color: isDark ? const Color(0xFF4ADE80) : primaryGreen),
+                                    const SizedBox(width: 8),
                                     Text(
                                       'Terms & Conditions',
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: primaryGreen,
+                                        color: isDark ? const Color(0xFF4ADE80) : primaryGreen,
                                       ),
                                     ),
                                   ],

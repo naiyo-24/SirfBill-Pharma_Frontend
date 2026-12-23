@@ -67,8 +67,6 @@ class ModuleProfileMenu extends StatelessWidget {
     final borderColor =
         isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
     final textColor = isDark ? Colors.white : const Color(0xFF1E293B);
-    final subTextColor =
-        isDark ? Colors.grey[400] : const Color(0xFF64748B);
 
     return PopupMenuButton<String>(
       offset: Offset(0, isMobile ? 45 : 52),
@@ -162,31 +160,18 @@ class ModuleProfileMenu extends StatelessWidget {
                   const SizedBox(width: 10),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 160),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Tooltip(
-                          message: displayName,
-                          child: Text(
-                            displayName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
-                              color: textColor,
-                            ),
-                          ),
+                    child: Tooltip(
+                      message: displayName,
+                      child: Text(
+                        displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: textColor,
                         ),
-                        Text(
-                          moduleName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 11, color: subTextColor),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),

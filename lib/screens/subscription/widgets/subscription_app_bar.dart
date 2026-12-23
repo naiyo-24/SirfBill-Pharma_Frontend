@@ -40,35 +40,46 @@ class SubscriptionAppBar extends StatelessWidget
       toolbarHeight: isMobile ? 64 : 88,
       automaticallyImplyLeading: false,
       leadingWidth: isMobile ? 156 : 230,
-      leading: SizedBox(
-        height: isMobile ? 64 : 88,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            IconButton(
-              tooltip: 'Back to Counter',
-              padding: isMobile ? EdgeInsets.zero : const EdgeInsets.all(8),
-              constraints: isMobile
-                  ? const BoxConstraints(minWidth: 40, minHeight: 40)
-                  : null,
-              onPressed: () => context.go('/counter/billing'),
-              icon: Icon(
-                Icons.arrow_back_rounded,
-                color: isDark ? Colors.white : const Color(0xFF1E293B),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Image.asset(
-                  isDark ? 'assets/icon.png' : 'assets/iconn.png',
-                  height: isMobile ? 48 : 80,
-                  fit: BoxFit.contain,
+      leading: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const NeverScrollableScrollPhysics(),
+        child: SizedBox(
+          height: isMobile ? 64 : 88,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: 'Back to Counter',
+                padding: isMobile ? EdgeInsets.zero : const EdgeInsets.all(8),
+                constraints: isMobile
+                    ? const BoxConstraints(minWidth: 40, minHeight: 40)
+                    : null,
+                onPressed: () => context.go('/counter/billing'),
+                icon: Icon(
+                  Icons.arrow_back_rounded,
+                  color: isDark ? Colors.white : const Color(0xFF1E293B),
                 ),
               ),
-            ),
-          ],
+              SizedBox(
+                width: isMobile ? 80 : 160,
+                height: isMobile ? 64 : 88,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: OverflowBox(
+                    maxHeight: isMobile ? 72 : 160,
+                    maxWidth: isMobile ? 80 : 200,
+                    alignment: Alignment.centerLeft,
+                    child: Image.asset(
+                      isDark ? 'assets/icon.png' : 'assets/iconn.png',
+                      height: isMobile ? 72 : 160,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       centerTitle: true,

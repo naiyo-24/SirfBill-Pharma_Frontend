@@ -97,8 +97,9 @@ class SubscriptionAppBar extends StatelessWidget
         ),
       ),
       actions: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        Flexible(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -164,6 +165,7 @@ class SubscriptionAppBar extends StatelessWidget
               ],
             ],
           ),
+        ),
         ),
       ],
     );

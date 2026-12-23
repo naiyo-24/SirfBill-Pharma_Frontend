@@ -19,6 +19,7 @@ import 'widgets/sidebar/desktop_zoom_sidebar_control.dart';
 import '../../services/windows_auto_updater.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../providers/stock_alert_provider.dart';
+import '../../widgets/module_profile_menu.dart';
 import 'widgets/alerts/stock_alert_dialog.dart';
 
 class CounterDashboard extends ConsumerStatefulWidget {
@@ -55,38 +56,16 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
     }
   }
 
-  PopupMenuItem<String> _buildSubscriptionMenuItem(bool isDark) {
-    final days = _subscriptionDaysLeft;
-    final greenColor =
-        isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
-    final amberColor =
-        isDark ? const Color(0xFFFBBF24) : const Color(0xFFD97706);
-    final Color color = days == null
-        ? greenColor
-        : (days == 0 ? Colors.red : (days <= 7 ? amberColor : greenColor));
-    final String label = days == null
-        ? 'Subscription'
-        : (days == 0 ? 'Subscription (Expired)' : 'Subscription (${days}d left)');
-
-    return PopupMenuItem<String>(
-      value: 'subscription',
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.workspace_premium_rounded, size: 18, color: color),
-          const SizedBox(width: 10),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
-          ),
-        ],
-      ),
-    );
+  Future<void> _handleProfileLogout() async {
+    final shouldLogout = await LogoutConfirmationDialog.show(context);
+    if (shouldLogout && context.mounted) {
+      await AuthService.logout();
+      if (context.mounted) {
+        // ignore: use_build_context_synchronously
+        context.go('/dashboard');
+        resetAllSessionProviders(ref);
+      }
+    }
   }
 
   @override
@@ -752,112 +731,16 @@ const _DashboardLiveClock(isMobile: false),
                 const SizedBox(width: 10),
 
                 // Profile Pill (Desktop & Web)
-                PopupMenuButton<String>(
-                  position: PopupMenuPosition.under,
-                  offset: const Offset(0, 8),
-                  constraints: const BoxConstraints(minWidth: 160),
-                  elevation: 6,
-                  color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(
-                      color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                    ),
-                  ),
-                  onSelected: (value) async {
-                    if (value == 'logout') {
-                      final shouldLogout =
-                          await LogoutConfirmationDialog.show(context);
-                      if (shouldLogout && context.mounted) {
-                        await AuthService.logout();
-                        if (context.mounted) {
-                          // ignore: use_build_context_synchronously
-                          context.go('/dashboard');
-                          resetAllSessionProviders(ref);
-                        }
-                      }
-                    } else if (value == 'subscription') {
-                      context.go('/subscription');
-                    }
-                  },
-                  itemBuilder: (context) => [
-                    _buildSubscriptionMenuItem(isDark),
-                    const PopupMenuItem(
-                      value: 'logout',
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.logout, size: 18, color: Colors.red),
-                          SizedBox(width: 10),
-                          Text(
-                            'Logout',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.red,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                      border: Border.all(
-                        color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CircleAvatar(
-                          radius: 17,
-                          backgroundColor: isDark ? const Color(0xFF334155) : const Color(0xFFF1F5F9),
-                          child: Icon(
-                            Icons.person,
-                            size: 22,
-                            color: isDark ? Colors.white : const Color(0xFF1E293B),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Counter Admin',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                                color: isDark ? Colors.white : const Color(0xFF1E293B),
-                              ),
-                            ),
-                            Text(
-                              'Counter',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: isDark ? Colors.grey[400] : const Color(0xFF64748B),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(width: 8),
-                        Icon(
-                          Icons.keyboard_arrow_down,
-                          color: isDark ? Colors.white : const Color(0xFF1E293B),
-                          size: 18,
-                        ),
-                      ],
-                    ),
-                  ),
+                ModuleProfileMenu(
+                  moduleName: 'Counter',
+                  shopName: (ref.watch(settingsProvider).asData?.value['shop_name'] ??
+                          ref.watch(settingsProvider).asData?.value['shopName'])
+                      ?.toString(),
+                  isDark: isDark,
+                  isMobile: false,
+                  subscriptionDaysLeft: _subscriptionDaysLeft,
+                  onSubscriptionTap: () => context.go('/subscription'),
+                  onLogoutTap: _handleProfileLogout,
                 ),
               ],
             )
@@ -1030,78 +913,16 @@ child: const _DashboardLiveClock(isMobile: true),
                     const SizedBox(width: 8),
 
                     // Profile Pill (Mobile)
-                    PopupMenuButton<String>(
-                      position: PopupMenuPosition.under,
-                      offset: const Offset(0, 6),
-                      constraints: const BoxConstraints(minWidth: 140),
-                      elevation: 6,
-                      color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        side: BorderSide(
-                          color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                        ),
-                      ),
-                      onSelected: (value) async {
-                        if (value == 'subscription') {
-                          context.go('/subscription');
-                        } else if (value == 'logout') {
-                          final shouldLogout =
-                              await LogoutConfirmationDialog.show(context);
-                          if (shouldLogout && context.mounted) {
-                            await AuthService.logout();
-                            if (context.mounted) {
-                              // ignore: use_build_context_synchronously
-                              context.go('/dashboard');
-                              resetAllSessionProviders(ref);
-                            }
-                          }
-                        }
-                      },
-                      itemBuilder: (context) => [
-                        _buildSubscriptionMenuItem(isDark),
-                        const PopupMenuItem(
-                          value: 'logout',
-                          padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.logout, size: 18, color: Colors.red),
-                              SizedBox(width: 8),
-                              Text(
-                                'Logout',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.red,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                          border: Border.all(
-                            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: CircleAvatar(
-                          radius: 14,
-                          backgroundColor: isDark ? const Color(0xFF334155) : const Color(0xFFF1F5F9),
-                          child: Icon(
-                            Icons.person,
-                            size: 18,
-                            color: isDark ? Colors.white : const Color(0xFF1E293B),
-                          ),
-                        ),
-                      ),
+                    ModuleProfileMenu(
+                      moduleName: 'Counter',
+                      shopName: (ref.watch(settingsProvider).asData?.value['shop_name'] ??
+                              ref.watch(settingsProvider).asData?.value['shopName'])
+                          ?.toString(),
+                      isDark: isDark,
+                      isMobile: true,
+                      subscriptionDaysLeft: _subscriptionDaysLeft,
+                      onSubscriptionTap: () => context.go('/subscription'),
+                      onLogoutTap: _handleProfileLogout,
                     ),
                   ],
                 ),

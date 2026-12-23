@@ -33,41 +33,19 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     _handleRefresh();
   }
 
-  String _planCodeFromId(String id) {
-    switch (id) {
-      case 'plan_3m':
-        return '3M';
-      case 'plan_6m':
-        return '6M';
-      case 'plan_12m':
-        return '12M';
-      default:
-        return '1M';
-    }
-  }
-
   Future<void> _handleSubscribe(SubscriptionPlan plan) async {
     setState(() => _selectedPlanId = plan.id);
-    try {
-      final invoice = await SubscriptionService.checkout(
-        planCode: _planCodeFromId(plan.id),
-        paymentRef: 'pay_${ServerTimeHelper.nowIst().millisecondsSinceEpoch}',
-      );
-      await _handleRefresh();
-      if (!mounted) return;
-      await SubscriptionDialogs.showPaymentSuccess(
-        context,
-        invoice: invoice,
-        onDownloadInvoice: () => _downloadInvoice(invoice),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      await SubscriptionDialogs.showPaymentFailed(
-        context,
-        error: e.toString(),
-        onRetry: () => _handleSubscribe(plan),
-      );
-    }
+    await SubscriptionDialogs.showPaymentComingSoon(
+      context,
+      planLabel: plan.durationLabel,
+      priceLabel: plan.priceLabel,
+      onWhatsApp: () async {
+        final uri = Uri.parse(
+          'https://wa.me/918100463128?text=${Uri.encodeComponent('Hi SirfBill Pharma Support, I want to activate/renew the ${plan.durationLabel} (${plan.priceLabel}) plan.')}',
+        );
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      },
+    );
   }
 
   Future<void> _handleRefresh() async {

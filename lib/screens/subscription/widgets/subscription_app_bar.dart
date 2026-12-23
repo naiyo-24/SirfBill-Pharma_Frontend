@@ -39,19 +39,33 @@ class SubscriptionAppBar extends StatelessWidget
     return AppBar(
       toolbarHeight: isMobile ? 64 : 88,
       automaticallyImplyLeading: false,
-      leadingWidth: isMobile ? 76 : 150,
-      leading: Padding(
-        padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
-        child: OverflowBox(
-          maxHeight: isMobile ? 72 : 160,
-          maxWidth: isMobile ? 80 : 200,
-          alignment: Alignment.centerLeft,
-          child: Image.asset(
-            isDark ? 'assets/icon.png' : 'assets/iconn.png',
-            height: isMobile ? 72 : 160,
-            fit: BoxFit.contain,
+      leadingWidth: isMobile ? 156 : 230,
+      leading: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: 'Back to Counter',
+            padding: isMobile ? EdgeInsets.zero : const EdgeInsets.all(8),
+            constraints: isMobile
+                ? const BoxConstraints(minWidth: 40, minHeight: 40)
+                : null,
+            onPressed: () => context.go('/counter/billing'),
+            icon: Icon(
+              Icons.arrow_back_rounded,
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
+            ),
           ),
-        ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8),
+              child: Image.asset(
+                isDark ? 'assets/icon.png' : 'assets/iconn.png',
+                height: isMobile ? 48 : 80,
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+        ],
       ),
       centerTitle: true,
       backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,

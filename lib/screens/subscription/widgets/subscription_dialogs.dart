@@ -145,4 +145,50 @@ class SubscriptionDialogs {
       ),
     );
   }
+
+  /// Shows an "Online Payment Coming Soon" dialog until gateway is finalized.
+  static Future<void> showPaymentComingSoon(
+    BuildContext context, {
+    required String planLabel,
+    required String priceLabel,
+    required VoidCallback onWhatsApp,
+  }) {
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        icon: const Icon(
+          Icons.lock_clock_rounded,
+          color: Color(0xFF166534),
+          size: 44,
+        ),
+        title: const Text(
+          'Online Payment Coming Soon',
+          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+        ),
+        content: Text(
+          'Online payment integration is currently being finalized. To activate or renew your $planLabel ($priceLabel) plan, please contact our SirfBill Support Desk.',
+          textAlign: TextAlign.center,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              onWhatsApp();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF16A34A),
+              foregroundColor: Colors.white,
+            ),
+            icon: const Icon(Icons.chat_rounded, size: 16),
+            label: const Text('WhatsApp Support'),
+          ),
+        ],
+      ),
+    );
+  }
 }

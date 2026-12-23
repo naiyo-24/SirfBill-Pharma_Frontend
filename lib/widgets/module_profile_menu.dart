@@ -60,6 +60,37 @@ class ModuleProfileMenu extends StatelessWidget {
     );
   }
 
+  Widget _buildDisplayNameText(Color textColor) {
+    final trimmed = shopName?.trim() ?? '';
+    final style = TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 13,
+      color: textColor,
+    );
+    if (trimmed.isEmpty) {
+      return Text(
+        '$moduleName Admin',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Text(
+            trimmed,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
+        ),
+        Text(' $moduleName', style: style),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final displayName = _displayName;
@@ -89,17 +120,8 @@ class ModuleProfileMenu extends StatelessWidget {
             enabled: false,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 200),
-              child: Text(
-                displayName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: textColor,
-                ),
-              ),
+              constraints: const BoxConstraints(maxWidth: 220),
+              child: _buildDisplayNameText(textColor),
             ),
           ),
           const PopupMenuDivider(height: 1),
@@ -159,19 +181,10 @@ class ModuleProfileMenu extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 160),
+                    constraints: const BoxConstraints(maxWidth: 220),
                     child: Tooltip(
                       message: displayName,
-                      child: Text(
-                        displayName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: textColor,
-                        ),
-                      ),
+                      child: _buildDisplayNameText(textColor),
                     ),
                   ),
                   const SizedBox(width: 8),

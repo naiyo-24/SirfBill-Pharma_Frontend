@@ -1,7 +1,6 @@
 import 'dart:ui' as ui;
 import '../../utils/server_time_helper.dart';
 import '../../services/subscription_service.dart';
-import '../subscription/widgets/subscription_dialogs.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +36,6 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
 
   AppLifecycleListener? _lifecycleListener;
   int? _subscriptionDaysLeft;
-  static bool _renewalReminderShownThisSession = false;
 
   Future<void> _loadSubscriptionDays() async {
     try {
@@ -51,17 +49,7 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
               .clamp(0, 9999)
           : 0;
       setState(() => _subscriptionDaysLeft = sub != null ? days : null);
-
-      if (!_renewalReminderShownThisSession && (sub == null || days <= 7)) {
-        _renewalReminderShownThisSession = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          SubscriptionDialogs.showRenewalReminder(
-            context,
-            onPay: () => context.go('/subscription'),
-          );
-        });
-      }
+      // TODO: Re-enable SubscriptionDialogs.showRenewalReminder once payment gateway is finalized (see .planning/SKILL.md).
     } catch (_) {
       // Ignore if offline
     }

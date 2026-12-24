@@ -44,7 +44,7 @@ class LabDashboardHeader extends StatelessWidget {
               IconButton(icon: const Icon(Icons.menu), onPressed: onMenuTap),
               SizedBox(width: isDesktop ? 16 : 8),
               Image.asset(
-                isDark ? 'assets/LOGO_DM.png' : 'assets/LOGO.png',
+                isDark ? 'assets/icon.png' : 'assets/iconn.png',
                 height: isDesktop ? 75 : 45,
                 fit: BoxFit.contain,
                 cacheHeight: 225,

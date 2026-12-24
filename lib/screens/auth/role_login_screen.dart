@@ -495,7 +495,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
           (widget.roleName == 'Counter' || widget.roleName == 'Billing Counter')
               ? 'Streamline your Pharmacy Billing, Inventory Tracking,\nand Daily Counter Operations.'
               : widget.roleName == 'Lab Test'
-              ? 'Manage your lab test bookings, reports\nand patient records effortlessly.'
+              ? 'Streamline your Diagnostic Test Bookings, Sample Tracking,\nand Digital Lab Reports.'
               : widget.roleName == 'Subscription'
               ? 'Manage your All-in-One Pharmacy Suite plans,\nbilling access, and renewals effortlessly.'
               : 'Manage patients, follow-ups and\ncustomer relationships efficiently.',
@@ -526,18 +526,18 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
         ] else if (widget.roleName == 'Lab Test') ...[
           _buildFeatureItem(
             Icons.science,
-            'Easy Booking',
-            'Schedule lab tests quickly',
+            'Fast Test Bookings',
+            'Schedule & Manage Patient Lab Tests',
           ),
           _buildFeatureItem(
             Icons.assignment,
-            'Report Management',
-            'Access and manage reports',
+            'Digital Lab Reports',
+            'Generate, Verify & Share PDF Reports',
           ),
           _buildFeatureItem(
             Icons.people,
-            'Patient Support',
-            'Keep records organized',
+            'Sample & History Tracking',
+            'Track Samples From Collection To Delivery',
           ),
         ] else if (widget.roleName == 'Subscription') ...[
           _buildFeatureItem(
@@ -766,18 +766,20 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _rememberMe = !_rememberMe;
-                    });
-                  },
-                  child: Text(
-                    'Remember Me (Save User ID & Password)',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: subtitleColor,
-                      fontWeight: FontWeight.w500,
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _rememberMe = !_rememberMe;
+                      });
+                    },
+                    child: Text(
+                      'Remember Me (Save User ID & Password)',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: subtitleColor,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),

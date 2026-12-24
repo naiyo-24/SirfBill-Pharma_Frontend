@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import '../../../models/lab_models.dart';
+
+// --- Lab Templates Table & Pagination ---
+class LabTemplatesList extends StatelessWidget {
+  final List<LabTemplate> templates;
+  final LabTemplate? selectedTemplate;
+  final int currentPage;
+  final int totalPages;
+  final ValueChanged<int> onPageChanged;
+  final ValueChanged<LabTemplate> onSelectTemplate;
+  final ValueChanged<LabTemplate> onEditTemplate;
+  final ValueChanged<LabTemplate> onPreviewTemplate;
+  final ValueChanged<LabTemplate> onDeleteTemplate;
+
+  const LabTemplatesList({
+    super.key,
+    required this.templates,
+    required this.selectedTemplate,
+    required this.currentPage,
+    required this.totalPages,
+    required this.onPageChanged,
+    required this.onSelectTemplate,
+    required this.onEditTemplate,
+    required this.onPreviewTemplate,
+    required this.onDeleteTemplate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (templates.isEmpty) {
+      return Container(
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+        ),
+        child: const Center(
+          child: Text('No templates found', style: TextStyle(color: Color(0xFF64748B))),
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              width: 900,
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                      border: Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
+                    ),
+                    child: const Row(
+                      children: [
+                        Expanded(flex: 3, child: Text('TEMPLATE NAME', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+                        Expanded(flex: 2, child: Text('CATEGORY', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+                        Expanded(flex: 2, child: Text('FIELDS', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+                        Expanded(flex: 1, child: Text('STATUS', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+                        SizedBox(width: 120, child: Text('ACTIONS', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)))),
+                      ],
+                    ),
+                  ),
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: templates.length,
+                    separatorBuilder: (_, _) => const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                    itemBuilder: (context, index) {
+                      final t = templates[index];
+                      final isSelected = selectedTemplate?.id == t.id;
+                      return InkWell(
+                        onTap: () => onSelectTemplate(t),
+                        child: Container(
+                          color: isSelected ? const Color(0xFFFFF7ED) : null,
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  t.name,
+                                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Color(0xFF1E293B)),
+                                ),
+                              ),
+                              Expanded(flex: 2, child: Text(t.category, style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)))),
+                              Expanded(flex: 2, child: Text('${t.fields.length} Fields', style: const TextStyle(fontSize: 13))),
+                              Expanded(
+                                flex: 1,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: (t.isActive ? Colors.green : Colors.grey).withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    t.isActive ? 'Active' : 'Inactive',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: t.isActive ? Colors.green[700] : Colors.grey[700],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 120,
+                                child: Row(
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.visibility_outlined, size: 18, color: Color(0xFF2563EB)),
+                                      onPressed: () => onPreviewTemplate(t),
+                                      tooltip: 'Preview',
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.edit_outlined, size: 18, color: Color(0xFF64748B)),
+                                      onPressed: () => onEditTemplate(t),
+                                      tooltip: 'Edit',
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete_outline, size: 18, color: Colors.red),
+                                      onPressed: () => onDeleteTemplate(t),
+                                      tooltip: 'Delete',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (totalPages > 1)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    onPressed: currentPage > 1 ? () => onPageChanged(currentPage - 1) : null,
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Text('Page $currentPage of $totalPages', style: const TextStyle(fontSize: 13)),
+                  IconButton(
+                    onPressed: currentPage < totalPages ? () => onPageChanged(currentPage + 1) : null,
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -13,7 +13,7 @@ class SubscriptionPlan {
     required this.id,
     required this.durationLabel,
     required this.priceLabel,
-    this.gstNote = '+ 18% GST',
+    this.gstNote = '+ 18% GST (At Checkout)',
     this.badgeText,
     this.isHighlighted = false,
     required this.features,

@@ -52,7 +52,7 @@ class DashboardScreen extends ConsumerWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
           onTap: () {
-            if (title == 'Lab Test' || title == 'CRM') {
+            if (title == 'CRM') {
               showDialog(
                 context: context,
                 builder: (context) => Dialog(

@@ -13,7 +13,7 @@ class SubscriptionPlan {
     required this.id,
     required this.durationLabel,
     required this.priceLabel,
-    this.gstNote = 'Incl. 18% GST',
+    this.gstNote = '+ 18% GST',
     this.badgeText,
     this.isHighlighted = false,
     required this.features,
@@ -24,7 +24,7 @@ const List<SubscriptionPlan> kSubscriptionPlans = [
   SubscriptionPlan(
     id: 'plan_1m',
     durationLabel: '1 Month',
-    priceLabel: '₹353',
+    priceLabel: '₹299',
     features: [
       'Full Billing Counter Access',
       'Lab Test & CRM Modules',
@@ -34,7 +34,7 @@ const List<SubscriptionPlan> kSubscriptionPlans = [
   SubscriptionPlan(
     id: 'plan_3m',
     durationLabel: '3 Months',
-    priceLabel: '₹1,058',
+    priceLabel: '₹897',
     features: [
       'Full Billing Counter Access',
       'Lab Test & CRM Modules',
@@ -44,7 +44,7 @@ const List<SubscriptionPlan> kSubscriptionPlans = [
   SubscriptionPlan(
     id: 'plan_6m',
     durationLabel: '6 Months',
-    priceLabel: '₹1,905',
+    priceLabel: '₹1,614',
     badgeText: '10% OFF',
     features: [
       'Full Billing Counter Access',
@@ -55,7 +55,7 @@ const List<SubscriptionPlan> kSubscriptionPlans = [
   SubscriptionPlan(
     id: 'plan_12m',
     durationLabel: '12 Months',
-    priceLabel: '₹3,599',
+    priceLabel: '₹3,050',
     badgeText: '15% OFF • BEST VALUE',
     isHighlighted: true,
     features: [

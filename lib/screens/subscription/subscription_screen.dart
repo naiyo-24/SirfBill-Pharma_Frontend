@@ -82,7 +82,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     return SubscriptionPlan(
       id: id,
       durationLabel: m.name,
-      priceLabel: '₹${m.finalAmount.toStringAsFixed(0)}',
+      priceLabel: '₹${(m.finalAmount / 1.18).round()}',
       gstNote: 'Incl. ${m.gstRate.toInt()}% GST',
       badgeText: badge,
       isHighlighted: m.code == '12M',

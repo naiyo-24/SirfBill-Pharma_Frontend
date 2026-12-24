@@ -49,6 +49,8 @@ class LabDashboardHeader extends StatelessWidget {
             width: isDesktop ? 160 : 80,
             height: 85,
             child: OverflowBox(
+              minWidth: 0,
+              minHeight: 0,
               maxHeight: isDesktop ? 160 : 72,
               maxWidth: isDesktop ? 200 : 80,
               alignment: Alignment.centerLeft,

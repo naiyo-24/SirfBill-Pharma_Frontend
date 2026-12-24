@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import '../../../models/lab_models.dart';
+import '../../../services/lab_data_service.dart';
+import '../../../utils/responsive.dart';
+import '../../../utils/server_time_helper.dart';
 import 'widgets/lab_home_widgets.dart';
+import 'widgets/new_booking_modal.dart';
 
 class LabDashboardHome extends StatefulWidget {
   const LabDashboardHome({super.key});
@@ -11,14 +17,30 @@ class LabDashboardHome extends StatefulWidget {
 
 class _LabDashboardHomeState extends State<LabDashboardHome> {
   DateTimeRange? _selectedDateRange;
+  List<LabBooking> _bookings = [];
+  List<LabReport> _reports = [];
+  List<LabActivity> _activities = [];
 
   @override
   void initState() {
     super.initState();
-    _selectedDateRange = DateTimeRange(
-      start: DateTime.now().subtract(const Duration(days: 7)),
-      end: DateTime.now(),
-    );
+    final now = ServerTimeHelper.nowIst();
+    _selectedDateRange = DateTimeRange(start: now.subtract(const Duration(days: 7)), end: now);
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    final results = await Future.wait([
+      LabDataService.getBookings(),
+      LabDataService.getReports(),
+      LabDataService.getActivities(),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _bookings = results[0] as List<LabBooking>;
+      _reports = results[1] as List<LabReport>;
+      _activities = results[2] as List<LabActivity>;
+    });
   }
 
   Future<void> _pickDateRange() async {
@@ -27,129 +49,102 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
       initialDateRange: _selectedDateRange,
       firstDate: DateTime(2020),
       lastDate: DateTime(2030),
-      builder: (context, child) => Theme(
-        data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(
-            primary: Color(0xFFEA580C),
-            onPrimary: Colors.white,
-            onSurface: Color(0xFF1E293B),
-          ),
-        ),
-        child: child!,
-      ),
     );
     if (picked != null && picked != _selectedDateRange) {
       setState(() => _selectedDateRange = picked);
     }
   }
 
-  String _formatDateRange() {
-    if (_selectedDateRange == null) return 'Select Date Range';
-    final formatter = DateFormat('dd MMM yyyy');
-    return '${formatter.format(_selectedDateRange!.start)} - ${formatter.format(_selectedDateRange!.end)}';
-  }
-
   @override
   Widget build(BuildContext context) {
+    final isDesktop = Responsive.isDesktop(context);
+    final fmt = DateFormat('dd MMM yyyy');
+    final rangeText = _selectedDateRange == null
+        ? 'Select Date Range'
+        : '${fmt.format(_selectedDateRange!.start)} - ${fmt.format(_selectedDateRange!.end)}';
+
+    final collected = _bookings.where((b) => b.status == 'Sample Collected').length;
+    final pending = _bookings.where((b) => b.status == 'Pending').length;
+    final ready = _bookings.where((b) => b.status == 'Ready').length;
+    final delivered = _bookings.where((b) => b.status == 'Delivered').length;
+
     final statCards = [
-      const LabStatCard(title: 'Total Bookings', value: '256', trend: '+12%', icon: Icons.people_alt, bgColor: Color(0xFFFFF7ED), iconColor: Color(0xFFEA580C)),
-      const LabStatCard(title: 'Samples Collected', value: '198', trend: '+8%', icon: Icons.science, bgColor: Color(0xFFEFF6FF), iconColor: Color(0xFF2563EB)),
-      const LabStatCard(title: 'Reports Generated', value: '176', trend: '+18%', icon: Icons.description, bgColor: Color(0xFFF3E8FF), iconColor: Color(0xFF9333EA)),
-      const LabStatCard(title: 'Reports Delivered', value: '142', trend: '+20%', icon: Icons.check_circle, bgColor: Color(0xFFDCFCE7), iconColor: Color(0xFF16A34A)),
-    ];
-    final quickActions = [
-      const LabQuickActionTile(title: 'New Booking', icon: Icons.calendar_today, color: Color(0xFFEA580C)),
-      const LabQuickActionTile(title: 'Add Test', icon: Icons.science, color: Color(0xFFEA580C)),
-      const LabQuickActionTile(title: 'Upload Report', icon: Icons.upload_file, color: Color(0xFFEA580C)),
-      const LabQuickActionTile(title: 'Invoice', icon: Icons.receipt_long, color: Color(0xFFEA580C)),
+      LabStatCard(title: 'Total Bookings', value: '${_bookings.length}', trend: 'Live count', icon: Icons.people_alt, bgColor: const Color(0xFFFFF7ED), iconColor: const Color(0xFFEA580C)),
+      LabStatCard(title: 'Samples Collected', value: '$collected', trend: 'In lab', icon: Icons.science, bgColor: const Color(0xFFEFF6FF), iconColor: const Color(0xFF2563EB)),
+      LabStatCard(title: 'Reports Generated', value: '${_reports.length}', trend: 'Total reports', icon: Icons.description, bgColor: const Color(0xFFF3E8FF), iconColor: const Color(0xFF9333EA)),
+      LabStatCard(title: 'Reports Delivered', value: '$delivered', trend: 'Completed', icon: Icons.check_circle, bgColor: const Color(0xFFDCFCE7), iconColor: const Color(0xFF16A34A)),
     ];
 
+    final quickActions = [
+      LabQuickActionTile(
+        title: 'New Booking',
+        icon: Icons.calendar_today,
+        color: const Color(0xFFEA580C),
+        onTap: () => showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => Dialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            child: NewBookingModal(onBookingCreated: _loadData),
+          ),
+        ),
+      ),
+      LabQuickActionTile(title: 'Add Test', icon: Icons.science, color: const Color(0xFFEA580C), onTap: () => context.go('/lab/tests')),
+      LabQuickActionTile(title: 'Upload Report', icon: Icons.upload_file, color: const Color(0xFFEA580C), onTap: () => context.go('/lab/reports')),
+      LabQuickActionTile(title: 'Invoice', icon: Icons.receipt_long, color: const Color(0xFFEA580C), onTap: () => context.go('/lab/accounts')),
+    ];
+
+    final leftCol = Column(
+      children: [
+        LabCardWrapper(title: 'Booking & Report Trend', action: 'Last 7 Days', height: 280, child: LabTrendChart(bookingsCount: _bookings.length, reportsCount: _reports.length)),
+        const SizedBox(height: 20),
+        LabCardWrapper(title: 'Recent Bookings', action: 'View All', onActionTap: () => context.go('/lab/bookings'), height: 280, child: LabRecentBookingsList(bookings: _bookings)),
+      ],
+    );
+    final rightCol = Column(
+      children: [
+        LabCardWrapper(title: 'Test Status', height: 260, child: LabStatusDonutChart(pending: pending, collected: collected, ready: ready, delivered: delivered)),
+        const SizedBox(height: 20),
+        LabCardWrapper(title: 'Recent Activities', action: 'View All', onActionTap: () => context.go('/lab/history'), height: 300, child: LabRecentActivitiesList(activities: _activities)),
+      ],
+    );
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(32.0),
+      padding: EdgeInsets.all(isDesktop ? 28 : 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
-            runSpacing: 16,
+            runSpacing: 12,
             spacing: 16,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: const Color(0xFFEA580C), borderRadius: BorderRadius.circular(12)),
-                    child: const Icon(Icons.dashboard_rounded, color: Colors.white, size: 24),
-                  ),
-                  const SizedBox(width: 16),
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Dashboard', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
-                      SizedBox(height: 4),
-                      Text('Overview of your laboratory operations', style: TextStyle(fontSize: 14, color: Color(0xFF64748B))),
-                    ],
-                  ),
-                ],
-              ),
+              const Text('Dashboard', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
               InkWell(
                 onTap: _pickDateRange,
-                borderRadius: BorderRadius.circular(8),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(border: Border.all(color: const Color(0xFFE2E8F0)), borderRadius: BorderRadius.circular(8), color: Colors.white),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.calendar_today, size: 16, color: Color(0xFFEA580C)),
-                      const SizedBox(width: 8),
-                      Text(_formatDateRange(), style: const TextStyle(fontSize: 14, color: Color(0xFF1E293B))),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.keyboard_arrow_down, size: 16, color: Color(0xFF64748B)),
-                    ],
-                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.calendar_today, size: 15, color: Color(0xFFEA580C)), const SizedBox(width: 8), Text(rangeText, style: const TextStyle(fontSize: 13))]),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          LayoutBuilder(
-            builder: (context, constraints) => constraints.maxWidth > 800
-                ? Row(children: statCards.map((c) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: c))).toList())
-                : Column(children: statCards.map((c) => Padding(padding: const EdgeInsets.only(bottom: 16), child: c)).toList()),
-          ),
-          const SizedBox(height: 24),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              const leftCol = Column(
-                children: [
-                  LabCardWrapper(title: 'Booking & Report Trend', action: 'Last 7 Days', height: 300, child: Center(child: Text('Chart Placeholder', style: TextStyle(color: Colors.grey)))),
-                  SizedBox(height: 24),
-                  LabCardWrapper(title: 'Recent Bookings', action: 'View All', height: 300, child: Center(child: Text('Table Placeholder', style: TextStyle(color: Colors.grey)))),
-                ],
-              );
-              const rightCol = Column(
-                children: [
-                  LabCardWrapper(title: 'Test Status', height: 250, child: Center(child: Text('Donut Chart Placeholder', style: TextStyle(color: Colors.grey)))),
-                  SizedBox(height: 24),
-                  LabCardWrapper(title: 'Recent Activities', action: 'View All', height: 350, child: Center(child: Text('Timeline Placeholder', style: TextStyle(color: Colors.grey)))),
-                ],
-              );
-              return constraints.maxWidth > 800
-                  ? const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(flex: 2, child: leftCol), SizedBox(width: 24), Expanded(flex: 1, child: rightCol)])
-                  : const Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [leftCol, SizedBox(height: 24), rightCol]);
-            },
-          ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
+          isDesktop
+              ? Row(children: statCards.map((c) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: c))).toList())
+              : Column(children: statCards.map((c) => Padding(padding: const EdgeInsets.only(bottom: 12), child: c)).toList()),
+          const SizedBox(height: 20),
+          isDesktop
+              ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(flex: 2, child: leftCol), const SizedBox(width: 20), Expanded(flex: 1, child: rightCol)])
+              : Column(children: [leftCol, const SizedBox(height: 20), rightCol]),
+          const SizedBox(height: 20),
           const Text('Quick Actions', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
-          const SizedBox(height: 16),
-          LayoutBuilder(
-            builder: (context, constraints) => constraints.maxWidth > 800
-                ? Row(children: quickActions.map((q) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: q))).toList())
-                : Column(children: quickActions.map((q) => Padding(padding: const EdgeInsets.only(bottom: 16), child: q)).toList()),
-          ),
+          const SizedBox(height: 12),
+          isDesktop
+              ? Row(children: quickActions.map((q) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: q))).toList())
+              : Column(children: quickActions.map((q) => Padding(padding: const EdgeInsets.only(bottom: 12), child: q)).toList()),
         ],
       ),
     );

@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../../../utils/responsive.dart';
+import '../../../utils/server_time_helper.dart';
 import '../../../widgets/module_profile_menu.dart';
 
 // --- Lab Dashboard Header ---
@@ -9,6 +12,7 @@ class LabDashboardHeader extends StatelessWidget {
   final String? shopName;
   final int? subscriptionDaysLeft;
   final VoidCallback onMenuTap;
+  final VoidCallback onRefreshTap;
   final VoidCallback onSubscriptionTap;
   final Future<void> Function() onLogoutTap;
 
@@ -19,6 +23,7 @@ class LabDashboardHeader extends StatelessWidget {
     required this.shopName,
     required this.subscriptionDaysLeft,
     required this.onMenuTap,
+    required this.onRefreshTap,
     required this.onSubscriptionTap,
     required this.onLogoutTap,
   });
@@ -38,54 +43,36 @@ class LabDashboardHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(icon: const Icon(Icons.menu), onPressed: onMenuTap),
-              SizedBox(width: isDesktop ? 16 : 8),
-              Image.asset(
+          IconButton(icon: const Icon(Icons.menu), onPressed: onMenuTap),
+          SizedBox(width: isDesktop ? 12 : 4),
+          SizedBox(
+            width: isDesktop ? 160 : 80,
+            height: 85,
+            child: OverflowBox(
+              maxHeight: isDesktop ? 160 : 72,
+              maxWidth: isDesktop ? 200 : 80,
+              alignment: Alignment.centerLeft,
+              child: Image.asset(
                 isDark ? 'assets/icon.png' : 'assets/iconn.png',
-                height: isDesktop ? 75 : 45,
+                height: isDesktop ? 160 : 72,
                 fit: BoxFit.contain,
-                cacheHeight: 225,
-              ),
-            ],
-          ),
-          Expanded(
-            child: Center(
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 600),
-                height: 40,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.search, color: Color(0xFF64748B), size: 18),
-                    SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'Search Patients, Tests, Packages...',
-                          hintStyle: TextStyle(
-                            color: Color(0xFF94A3B8),
-                            fontSize: 13,
-                          ),
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const Spacer(),
+          if (isDesktop) ...[
+            _LabLiveClock(isDark: isDark),
+            const SizedBox(width: 8),
+          ],
+          IconButton(
+            tooltip: 'Refresh',
+            onPressed: onRefreshTap,
+            icon: Icon(
+              Icons.refresh_rounded,
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
+            ),
+          ),
+          const SizedBox(width: 4),
           ModuleProfileMenu(
             moduleName: 'Lab Test',
             shopName: shopName,
@@ -101,18 +88,98 @@ class LabDashboardHeader extends StatelessWidget {
   }
 }
 
+class _LabLiveClock extends StatefulWidget {
+  final bool isDark;
+  const _LabLiveClock({required this.isDark});
+
+  @override
+  State<_LabLiveClock> createState() => _LabLiveClockState();
+}
+
+class _LabLiveClockState extends State<_LabLiveClock> {
+  late Timer _timer;
+  late DateTime _now;
+
+  @override
+  void initState() {
+    super.initState();
+    _now = ServerTimeHelper.nowIst();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _now = ServerTimeHelper.nowIst());
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: widget.isDark
+            ? const Color(0xFF0F172A)
+            : const Color(0xFFFFF7ED),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: widget.isDark
+              ? const Color(0xFF334155)
+              : const Color(0xFFFED7AA),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.calendar_today, size: 14, color: Color(0xFFEA580C)),
+          const SizedBox(width: 8),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                DateFormat('EEE, dd MMM yyyy').format(_now),
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: widget.isDark ? Colors.white : const Color(0xFF1E293B),
+                ),
+              ),
+              Text(
+                DateFormat('hh:mm:ss a').format(_now),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: widget.isDark
+                      ? Colors.grey[400]
+                      : const Color(0xFF64748B),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // --- Lab Dashboard Sidebar ---
 class LabDashboardSidebar extends StatelessWidget {
   final int currentIndex;
   final bool isExpanded;
+  final bool isDark;
   final ValueChanged<int> onSelect;
+  final VoidCallback onToggleTheme;
   final Future<void> Function() onLogout;
 
   const LabDashboardSidebar({
     super.key,
     required this.currentIndex,
     required this.isExpanded,
+    required this.isDark,
     required this.onSelect,
+    required this.onToggleTheme,
     required this.onLogout,
   });
 
@@ -161,6 +228,43 @@ class LabDashboardSidebar extends StatelessWidget {
               endIndent: 16,
             ),
             const SizedBox(height: 8),
+            Tooltip(
+              message: isExpanded ? '' : (isDark ? 'Light Mode' : 'Dark Mode'),
+              child: InkWell(
+                onTap: onToggleTheme,
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isExpanded ? 16 : 0,
+                    vertical: 10,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: isExpanded
+                        ? MainAxisAlignment.start
+                        : MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        isDark ? Icons.light_mode : Icons.dark_mode,
+                        size: 20,
+                        color: const Color(0xFF64748B),
+                      ),
+                      if (isExpanded) ...[
+                        const SizedBox(width: 12),
+                        Text(
+                          isDark ? 'Light Mode' : 'Dark Mode',
+                          style: const TextStyle(
+                            color: Color(0xFF64748B),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
             Tooltip(
               message: isExpanded ? '' : 'Logout',
               child: InkWell(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../providers/counter_providers.dart';
+import '../../../providers/theme_provider.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/subscription_service.dart';
 import '../../../utils/responsive.dart';
@@ -78,7 +79,9 @@ class _LabDashboardState extends ConsumerState<LabDashboard> {
     final sidebar = LabDashboardSidebar(
       currentIndex: widget.navigationShell.currentIndex,
       isExpanded: _isSidebarExpanded,
+      isDark: isDark,
       onSelect: _onNavigationItemSelected,
+      onToggleTheme: () => ref.read(themeProvider.notifier).toggleTheme(),
       onLogout: _handleLogout,
     );
 
@@ -101,6 +104,10 @@ class _LabDashboardState extends ConsumerState<LabDashboard> {
                 } else {
                   _scaffoldKey.currentState?.openDrawer();
                 }
+              },
+              onRefreshTap: () {
+                ref.invalidate(settingsProvider);
+                _loadSubscriptionDays();
               },
               onSubscriptionTap: () => context.go('/subscription'),
               onLogoutTap: _handleLogout,

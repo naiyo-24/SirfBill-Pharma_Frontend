@@ -60,10 +60,6 @@ class LabDashboardHeader extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          if (isDesktop) ...[
-            _LabLiveClock(isDark: isDark),
-            const SizedBox(width: 8),
-          ],
           IconButton(
             tooltip: 'Refresh',
             onPressed: onRefreshTap,
@@ -72,7 +68,11 @@ class LabDashboardHeader extends StatelessWidget {
               color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
           ),
-          const SizedBox(width: 4),
+          if (isDesktop) ...[
+            const SizedBox(width: 8),
+            _LabLiveClock(isDark: isDark),
+          ],
+          const SizedBox(width: 8),
           ModuleProfileMenu(
             moduleName: 'Lab Test',
             shopName: shopName,

@@ -63,15 +63,29 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
         ? 'Select Date Range'
         : '${fmt.format(_selectedDateRange!.start)} - ${fmt.format(_selectedDateRange!.end)}';
 
-    final collected = _bookings.where((b) => b.status == 'Sample Collected').length;
-    final pending = _bookings.where((b) => b.status == 'Pending').length;
-    final ready = _bookings.where((b) => b.status == 'Ready').length;
-    final delivered = _bookings.where((b) => b.status == 'Delivered').length;
+    final rangeStart = _selectedDateRange == null
+        ? null
+        : DateTime(_selectedDateRange!.start.year, _selectedDateRange!.start.month, _selectedDateRange!.start.day);
+    final rangeEnd = _selectedDateRange == null
+        ? null
+        : DateTime(_selectedDateRange!.end.year, _selectedDateRange!.end.month, _selectedDateRange!.end.day, 23, 59, 59);
+
+    final rangeBookings = rangeStart == null || rangeEnd == null
+        ? _bookings
+        : _bookings.where((b) => !b.bookingDate.isBefore(rangeStart) && !b.bookingDate.isAfter(rangeEnd)).toList();
+    final rangeReports = rangeStart == null || rangeEnd == null
+        ? _reports
+        : _reports.where((r) => !r.reportDate.isBefore(rangeStart) && !r.reportDate.isAfter(rangeEnd)).toList();
+
+    final collected = rangeBookings.where((b) => b.status == 'Sample Collected').length;
+    final pending = rangeBookings.where((b) => b.status == 'Pending').length;
+    final ready = rangeBookings.where((b) => b.status == 'Ready').length;
+    final delivered = rangeBookings.where((b) => b.status == 'Delivered').length;
 
     final statCards = [
-      LabStatCard(title: 'Total Bookings', value: '${_bookings.length}', trend: 'Live count', icon: Icons.people_alt, bgColor: const Color(0xFFFFF7ED), iconColor: const Color(0xFFEA580C)),
+      LabStatCard(title: 'Total Bookings', value: '${rangeBookings.length}', trend: 'Live count', icon: Icons.people_alt, bgColor: const Color(0xFFFFF7ED), iconColor: const Color(0xFFEA580C)),
       LabStatCard(title: 'Samples Collected', value: '$collected', trend: 'In lab', icon: Icons.science, bgColor: const Color(0xFFEFF6FF), iconColor: const Color(0xFF2563EB)),
-      LabStatCard(title: 'Reports Generated', value: '${_reports.length}', trend: 'Total reports', icon: Icons.description, bgColor: const Color(0xFFF3E8FF), iconColor: const Color(0xFF9333EA)),
+      LabStatCard(title: 'Reports Generated', value: '${rangeReports.length}', trend: 'Total reports', icon: Icons.description, bgColor: const Color(0xFFF3E8FF), iconColor: const Color(0xFF9333EA)),
       LabStatCard(title: 'Reports Delivered', value: '$delivered', trend: 'Completed', icon: Icons.check_circle, bgColor: const Color(0xFFDCFCE7), iconColor: const Color(0xFF16A34A)),
     ];
 
@@ -96,7 +110,7 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
 
     final leftCol = Column(
       children: [
-        LabCardWrapper(title: 'Booking & Report Trend', action: 'Last 7 Days', height: 280, child: LabTrendChart(bookingsCount: _bookings.length, reportsCount: _reports.length)),
+        LabCardWrapper(title: 'Booking & Report Trend', action: 'Selected Range', height: 280, child: LabTrendChart(bookingsCount: rangeBookings.length, reportsCount: rangeReports.length)),
         const SizedBox(height: 20),
         LabCardWrapper(title: 'Recent Bookings', action: 'View All', onActionTap: () => context.go('/lab/bookings'), height: 280, child: LabRecentBookingsList(bookings: _bookings)),
       ],

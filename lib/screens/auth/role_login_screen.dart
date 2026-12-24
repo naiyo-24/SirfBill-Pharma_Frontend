@@ -397,7 +397,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
                         ),
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight - 32.0, // Account for vertical padding
+                            minHeight: (constraints.maxHeight - 32.0).clamp(0.0, double.infinity), // Account for vertical padding
                           ),
                           child: Center(
                             child: isWide ? _buildWebLayout(isTablet) : _buildMobileLayout(),

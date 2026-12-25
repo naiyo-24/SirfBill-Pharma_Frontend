@@ -99,16 +99,17 @@ class _NewBookingModalState extends State<NewBookingModal> {
       );
     }
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final inputDecoration = InputDecoration(
       filled: true,
-      fillColor: const Color(0xFFE5E7E2),
+      fillColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFE5E7E2),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: Colors.black26),
+        borderSide: BorderSide(color: isDark ? const Color(0xFF334155) : Colors.black26),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: const BorderSide(color: Colors.black26),
+        borderSide: BorderSide(color: isDark ? const Color(0xFF334155) : Colors.black26),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       isDense: true,
@@ -117,7 +118,9 @@ class _NewBookingModalState extends State<NewBookingModal> {
     return Container(
       width: 800,
       decoration: BoxDecoration(
-        color: const Color(0xFFEBECE7),
+        color: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF1E293B)
+            : const Color(0xFFEBECE7),
         borderRadius: BorderRadius.circular(16),
       ),
       padding: const EdgeInsets.all(32),
@@ -130,12 +133,12 @@ class _NewBookingModalState extends State<NewBookingModal> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'New Booking',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E293B),
+                    color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF1E293B),
                   ),
                 ),
                 IconButton(
@@ -154,12 +157,12 @@ class _NewBookingModalState extends State<NewBookingModal> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Patient Details',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1E293B),
+                          color: isDark ? Colors.white : const Color(0xFF1E293B),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -225,7 +228,9 @@ class _NewBookingModalState extends State<NewBookingModal> {
                                   top: -8,
                                   left: 12,
                                   child: Container(
-                                    color: const Color(0xFFEBECE7),
+                                    color: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF1E293B)
+            : const Color(0xFFEBECE7),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 4,
                                     ),
@@ -253,19 +258,19 @@ class _NewBookingModalState extends State<NewBookingModal> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Select Tests / Packages',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1E293B),
+                          color: isDark ? Colors.white : const Color(0xFF1E293B),
                         ),
                       ),
                       const SizedBox(height: 16),
                       Container(
                         height: 250,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F3ED),
+                          color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0F172A) : const Color(0xFFF1F3ED),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: ListView(
@@ -338,7 +343,7 @@ class _NewBookingModalState extends State<NewBookingModal> {
                           vertical: 20,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF7ED),
+                          color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0F172A) : const Color(0xFFFFF7ED),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(

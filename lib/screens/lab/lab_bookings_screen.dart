@@ -37,6 +37,9 @@ class _LabBookingsScreenState extends State<LabBookingsScreen> {
       context: context,
       barrierDismissible: false,
       builder: (context) => Dialog(
+        backgroundColor: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF1E293B)
+            : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: NewBookingModal(onBookingCreated: _loadData),
       ),
@@ -45,17 +48,18 @@ class _LabBookingsScreenState extends State<LabBookingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Lab Bookings',
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF1E293B),
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
           ),
           const SizedBox(height: 4),
@@ -74,8 +78,9 @@ class _LabBookingsScreenState extends State<LabBookingsScreen> {
                 child: Container(
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(8),
+                    border: isDark ? Border.all(color: const Color(0xFF334155)) : null,
                   ),
                   child: const TextField(
                     decoration: InputDecoration(
@@ -105,9 +110,9 @@ class _LabBookingsScreenState extends State<LabBookingsScreen> {
           const SizedBox(height: 24),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: isDark ? const Color(0xFF1E293B) : Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
             ),
             child: _isLoading
                 ? const Center(

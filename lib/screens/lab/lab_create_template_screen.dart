@@ -88,8 +88,9 @@ class _LabCreateTemplateScreenState extends State<LabCreateTemplateScreen> {
       remarks: _remarksCtrl.text,
     );
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
       appBar: AppBar(
         title: Text(
           widget.existingTemplate == null ? 'Create Template' : 'Edit Template',

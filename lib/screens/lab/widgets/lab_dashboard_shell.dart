@@ -241,28 +241,32 @@ class LabDashboardSidebar extends StatelessWidget {
                     horizontal: isExpanded ? 16 : 0,
                     vertical: 10,
                   ),
-                  child: Row(
-                    mainAxisAlignment: isExpanded
-                        ? MainAxisAlignment.start
-                        : MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        isDark ? Icons.light_mode : Icons.dark_mode,
-                        size: 20,
-                        color: const Color(0xFF64748B),
-                      ),
-                      if (isExpanded) ...[
-                        const SizedBox(width: 12),
-                        Text(
-                          isDark ? 'Light Mode' : 'Dark Mode',
-                          style: const TextStyle(
-                            color: Color(0xFF64748B),
-                            fontWeight: FontWeight.w500,
-                            fontSize: 14,
-                          ),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    physics: const NeverScrollableScrollPhysics(),
+                    child: Row(
+                      mainAxisAlignment: isExpanded
+                          ? MainAxisAlignment.start
+                          : MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          isDark ? Icons.light_mode : Icons.dark_mode,
+                          size: 20,
+                          color: const Color(0xFF64748B),
                         ),
+                        if (isExpanded) ...[
+                          const SizedBox(width: 12),
+                          Text(
+                            isDark ? 'Light Mode' : 'Dark Mode',
+                            style: const TextStyle(
+                              color: Color(0xFF64748B),
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),

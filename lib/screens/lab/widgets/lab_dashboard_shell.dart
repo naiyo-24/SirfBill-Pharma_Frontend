@@ -203,9 +203,13 @@ class LabDashboardSidebar extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       width: isExpanded ? 260 : 80,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(right: BorderSide(color: Color(0xFFE2E8F0))),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        border: Border(
+          right: BorderSide(
+            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+          ),
+        ),
       ),
       child: SafeArea(
         top: !isDesktop,
@@ -223,8 +227,8 @@ class LabDashboardSidebar extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const Divider(
-              color: Color(0xFFE2E8F0),
+            Divider(
+              color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
               thickness: 1,
               indent: 16,
               endIndent: 16,

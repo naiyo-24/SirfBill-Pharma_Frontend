@@ -87,7 +87,7 @@ class _LabDashboardState extends ConsumerState<LabDashboard> {
 
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
       drawer: isDesktop ? null : Drawer(child: sidebar),
       body: SafeArea(
         bottom: false,

@@ -58,6 +58,7 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final fmt = DateFormat('dd MMM yyyy');
     final rangeText = _selectedDateRange == null
         ? 'Select Date Range'
@@ -134,13 +135,17 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
             runSpacing: 12,
             spacing: 16,
             children: [
-              const Text('Dashboard', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
+              Text('Dashboard', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: isDark ? Colors.white : const Color(0xFF1E293B))),
               InkWell(
                 onTap: _pickDateRange,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(border: Border.all(color: const Color(0xFFE2E8F0)), borderRadius: BorderRadius.circular(8), color: Colors.white),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.calendar_today, size: 15, color: Color(0xFFEA580C)), const SizedBox(width: 8), Text(rangeText, style: const TextStyle(fontSize: 13))]),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
+                    borderRadius: BorderRadius.circular(8),
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.calendar_today, size: 15, color: Color(0xFFEA580C)), const SizedBox(width: 8), Text(rangeText, style: TextStyle(fontSize: 13, color: isDark ? Colors.white : const Color(0xFF1E293B)))]),
                 ),
               ),
             ],
@@ -154,7 +159,7 @@ class _LabDashboardHomeState extends State<LabDashboardHome> {
               ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(flex: 2, child: leftCol), const SizedBox(width: 20), Expanded(flex: 1, child: rightCol)])
               : Column(children: [leftCol, const SizedBox(height: 20), rightCol]),
           const SizedBox(height: 20),
-          const Text('Quick Actions', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
+          Text('Quick Actions', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : const Color(0xFF1E293B))),
           const SizedBox(height: 12),
           isDesktop
               ? Row(children: quickActions.map((q) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: q))).toList())

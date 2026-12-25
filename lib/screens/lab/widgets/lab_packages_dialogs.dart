@@ -30,9 +30,11 @@ class LabPackagesDialogs {
         builder: (ctx, setDialogState) => AlertDialog(
           title: Text(
             existingPackage == null ? 'Create Package' : 'Edit Package',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF1E293B),
+              color: Theme.of(ctx).brightness == Brightness.dark
+                  ? Colors.white
+                  : const Color(0xFF1E293B),
             ),
           ),
           content: SizedBox(

@@ -78,14 +78,15 @@ class _LabTestsScreenState extends ConsumerState<LabTestsScreen> {
     final pageTests = filteredTests.skip(start).take(_itemsPerPage).toList();
     final activeCount = tests.where((t) => t.isActive).length;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Lab Tests Catalog',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: isDark ? Colors.white : const Color(0xFF1E293B)),
           ),
           const SizedBox(height: 4),
           const Text(

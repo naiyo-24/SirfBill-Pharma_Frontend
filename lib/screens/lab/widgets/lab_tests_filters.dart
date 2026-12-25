@@ -108,6 +108,7 @@ class LabTestsFilterBar extends StatelessWidget {
   });
 
   Widget _buildDropdown({
+    required bool isDark,
     required String hint,
     required String? value,
     required List<String> items,
@@ -117,16 +118,17 @@ class LabTestsFilterBar extends StatelessWidget {
       height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String?>(
           value: value,
+          dropdownColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           hint: Text(
             hint,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 13, color: isDark ? Colors.grey[400] : const Color(0xFF64748B)),
           ),
           icon: const Icon(Icons.keyboard_arrow_down, size: 18),
           items: [
@@ -149,6 +151,7 @@ class LabTestsFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Wrap(
       spacing: 12,
       runSpacing: 12,
@@ -165,32 +168,35 @@ class LabTestsFilterBar extends StatelessWidget {
               hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
               prefixIcon: const Icon(Icons.search, size: 18, color: Color(0xFF94A3B8)),
               filled: true,
-              fillColor: Colors.white,
+              fillColor: isDark ? const Color(0xFF1E293B) : Colors.white,
               contentPadding: const EdgeInsets.symmetric(vertical: 8),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                borderSide: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                borderSide: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
               ),
             ),
           ),
         ),
         _buildDropdown(
+          isDark: isDark,
           hint: 'All Categories',
           value: selectedCategory,
           items: categories,
           onChanged: onCategoryChanged,
         ),
         _buildDropdown(
+          isDark: isDark,
           hint: 'All Status',
           value: selectedStatus,
           items: const ['Active', 'Inactive'],
           onChanged: onStatusChanged,
         ),
         _buildDropdown(
+          isDark: isDark,
           hint: 'All Templates',
           value: selectedTemplate,
           items: templateNames,

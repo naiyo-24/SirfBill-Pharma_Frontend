@@ -5,10 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:uuid/uuid.dart';
-import '../../../models/lab_models.dart';
-import '../../../providers/lab_providers.dart';
-import '../../../services/lab_data_service.dart';
-import '../../../utils/file_download_helper.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../providers/lab_providers.dart';
+import '../../../../services/lab_data_service.dart';
+import '../../../../utils/file_download_helper.dart';
 
 // --- Lab Tests Dialogs ---
 class LabTestsDialogs {

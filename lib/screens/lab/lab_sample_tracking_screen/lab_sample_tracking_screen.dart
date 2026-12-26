@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
-import 'widgets/lab_sample_tracking_widgets.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
+import 'widget/lab_sample_tracking_widgets.dart';
 
 class LabSampleTrackingScreen extends StatefulWidget {
   const LabSampleTrackingScreen({super.key});

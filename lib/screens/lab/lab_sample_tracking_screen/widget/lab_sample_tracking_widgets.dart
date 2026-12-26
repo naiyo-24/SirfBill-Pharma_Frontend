@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../models/lab_models.dart';
+import '../../../../models/lab_models.dart';
 
 // --- Sample Tracking Table & Detail Card ---
 class LabSampleTrackingTable extends StatelessWidget {

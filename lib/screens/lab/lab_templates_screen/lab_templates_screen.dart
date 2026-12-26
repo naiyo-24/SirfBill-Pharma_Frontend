@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
-import 'widgets/lab_templates_dialogs.dart';
-import 'widgets/lab_templates_list.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
+import 'widget/lab_templates_dialogs.dart';
+import 'widget/lab_templates_list.dart';
 
 class LabTemplatesScreen extends StatefulWidget {
   const LabTemplatesScreen({super.key});

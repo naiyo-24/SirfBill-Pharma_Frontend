@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../models/lab_models.dart';
+import '../../../../models/lab_models.dart';
 
 // --- Lab Tests Table & Pagination ---
 class LabTestsTable extends StatelessWidget {

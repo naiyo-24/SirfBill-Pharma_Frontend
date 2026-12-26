@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
-import '../../../utils/responsive.dart';
-import 'widgets/lab_create_template_form.dart';
-import 'widgets/lab_create_template_preview.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
+import '../../../../utils/responsive.dart';
+import 'widget/lab_create_template_form.dart';
+import 'widget/lab_create_template_preview.dart';
 
 class LabCreateTemplateScreen extends StatefulWidget {
   final LabTemplate? existingTemplate;

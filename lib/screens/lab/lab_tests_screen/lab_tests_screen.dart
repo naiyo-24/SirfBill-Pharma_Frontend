@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../providers/lab_providers.dart';
-import 'widgets/lab_tests_dialogs.dart';
-import 'widgets/lab_tests_filters.dart';
-import 'widgets/lab_tests_table.dart';
+import '../../../../providers/lab_providers.dart';
+import 'widget/lab_tests_dialogs.dart';
+import 'widget/lab_tests_filters.dart';
+import 'widget/lab_tests_table.dart';
 
 class LabTestsScreen extends ConsumerStatefulWidget {
   const LabTestsScreen({super.key});

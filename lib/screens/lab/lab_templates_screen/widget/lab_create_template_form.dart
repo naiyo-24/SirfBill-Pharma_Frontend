@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../models/lab_models.dart';
+import '../../../../models/lab_models.dart';
 
 // --- Lab Create Template Form ---
 class LabCreateTemplateForm extends StatelessWidget {

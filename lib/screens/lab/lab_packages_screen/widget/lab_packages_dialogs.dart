@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
 
 // --- Lab Packages Dialogs ---
 class LabPackagesDialogs {

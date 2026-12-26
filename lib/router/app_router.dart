@@ -24,12 +24,12 @@ import '../services/inventory_service.dart';
 import '../models/stock_alert_item.dart';
 
 import '../screens/lab/lab_booking_shell.dart';
-import '../screens/lab/lab_tests_screen.dart';
-import '../screens/lab/lab_templates_screen.dart';
-import '../screens/lab/lab_create_template_screen.dart';
-import '../screens/lab/lab_packages_screen.dart';
+import '../screens/lab/lab_tests_screen/lab_tests_screen.dart';
+import '../screens/lab/lab_templates_screen/lab_templates_screen.dart';
+import '../screens/lab/lab_templates_screen/lab_create_template_screen.dart';
+import '../screens/lab/lab_packages_screen/lab_packages_screen.dart';
 import '../screens/lab/lab_bookings_screen.dart';
-import '../screens/lab/lab_sample_tracking_screen.dart';
+import '../screens/lab/lab_sample_tracking_screen/lab_sample_tracking_screen.dart';
 import '../screens/lab/lab_reports_screen.dart';
 import '../screens/lab/lab_send_reports_screen.dart';
 import '../screens/lab/lab_history_screen.dart';

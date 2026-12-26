@@ -24,7 +24,6 @@ import '../services/inventory_service.dart';
 import '../models/stock_alert_item.dart';
 
 import '../screens/lab/lab_dashboard.dart';
-import '../screens/lab/lab_dashboard_home.dart';
 import '../screens/lab/lab_tests_screen.dart';
 import '../screens/lab/lab_templates_screen.dart';
 import '../screens/lab/lab_create_template_screen.dart';
@@ -253,14 +252,6 @@ final goRouter = GoRouter(
         return LabDashboard(navigationShell: navigationShell);
       },
       branches: [
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/lab/dashboard',
-              builder: (context, state) => const LabDashboardHome(),
-            ),
-          ],
-        ),
         StatefulShellBranch(
           routes: [
             GoRoute(

@@ -456,7 +456,7 @@ class DashboardScreen extends ConsumerWidget {
                                       context: context,
                                       title: 'Billing Counter',
                                       description:
-                                          'Manage sales, billing, inventory.',
+                                          'Fast POS Billing, Stock & GST Invoicing.',
                                       icon: Icons.point_of_sale_rounded,
                                       primaryColor: const Color(
                                         0xFF22C55E,
@@ -471,14 +471,14 @@ class DashboardScreen extends ConsumerWidget {
                                   Expanded(
                                     child: _buildDashboardCard(
                                       context: context,
-                                      title: 'Lab Test',
+                                      title: 'Lab Booking',
                                       description:
-                                          'Manage lab test bookings, reports.',
+                                          'Fast Lab Test Bookings, Sample Tracking & Reports.',
                                       icon: Icons.science_rounded,
                                       primaryColor: const Color(
                                         0xFFF97316,
                                       ),
-                                      nextRoute: '/lab/dashboard',
+                                      nextRoute: '/lab/bookings',
                                       isDark: isDark,
                                       indexText: '02',
                                       isWeb: isWeb,
@@ -490,7 +490,7 @@ class DashboardScreen extends ConsumerWidget {
                                       context: context,
                                       title: 'CRM',
                                       description:
-                                          'Manage patients, follow-ups.',
+                                          'Patient Profiles, Appointments, Prescriptions & Follow-ups.',
                                       icon: Icons.people_alt_rounded,
                                       primaryColor: const Color(
                                         0xFF8B5CF6,
@@ -510,7 +510,7 @@ class DashboardScreen extends ConsumerWidget {
                                     context: context,
                                     title: 'Billing Counter',
                                     description:
-                                        'Manage sales, billing, inventory.',
+                                        'Fast POS Billing, Stock & GST Invoicing.',
                                     icon: Icons.point_of_sale_rounded,
                                     primaryColor: const Color(0xFF22C55E),
                                     nextRoute: '/counter/billing',
@@ -520,12 +520,12 @@ class DashboardScreen extends ConsumerWidget {
                                   ),
                                   _buildDashboardCard(
                                     context: context,
-                                    title: 'Lab Test',
+                                    title: 'Lab Booking',
                                     description:
-                                        'Manage lab test bookings, reports.',
+                                        'Fast Lab Test Bookings, Sample Tracking & Reports.',
                                     icon: Icons.science_rounded,
                                     primaryColor: const Color(0xFFF97316),
-                                    nextRoute: '/lab/dashboard',
+                                    nextRoute: '/lab/bookings',
                                     isDark: isDark,
                                     indexText: '02',
                                     isWeb: isWeb,
@@ -534,7 +534,7 @@ class DashboardScreen extends ConsumerWidget {
                                     context: context,
                                     title: 'CRM',
                                     description:
-                                        'Manage patients, follow-ups.',
+                                        'Patient Profiles, Appointments, Prescriptions & Follow-ups.',
                                     icon: Icons.people_alt_rounded,
                                     primaryColor: const Color(0xFF8B5CF6),
                                     nextRoute: '/crm/dashboard',

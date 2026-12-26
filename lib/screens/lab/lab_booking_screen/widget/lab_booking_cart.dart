@@ -85,7 +85,7 @@ class _LabBookingCartState extends State<LabBookingCart> {
     final border = widget.isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
     final textPrimary = widget.isDark ? Colors.white : const Color(0xFF0F172A);
     final textMuted = widget.isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
-    const accent = Color(0xFFEA580C);
+    const accent = Color(0xFF0284C7);
 
     InputDecoration dec(String label) => InputDecoration(
           labelText: label,

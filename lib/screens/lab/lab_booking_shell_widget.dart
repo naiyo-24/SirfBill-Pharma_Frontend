@@ -135,7 +135,7 @@ class _LabLiveClockState extends State<_LabLiveClock> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.calendar_today, size: 14, color: Color(0xFFEA580C)),
+          const Icon(Icons.calendar_today, size: 14, color: Color(0xFF0284C7)),
           const SizedBox(width: 8),
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -335,7 +335,7 @@ class LabDashboardSidebar extends StatelessWidget {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFEA580C) : Colors.transparent,
+        color: isSelected ? const Color(0xFF0284C7) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
       child: AnimatedCrossFade(

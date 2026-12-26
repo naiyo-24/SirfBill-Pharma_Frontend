@@ -36,14 +36,14 @@ Future<void> showBookingSuccessDialog({
           const Divider(height: 20),
           _row('Net Total', '₹${netTotal.toStringAsFixed(2)}', textMuted, textPrimary),
           _row('Advance Paid ($paymentMode)', '₹${advancePaid.toStringAsFixed(2)}', textMuted, const Color(0xFF16A34A)),
-          _row('Balance Due', '₹${balanceDue.toStringAsFixed(2)}', textMuted, const Color(0xFFEA580C)),
+          _row('Balance Due', '₹${balanceDue.toStringAsFixed(2)}', textMuted, const Color(0xFF0284C7)),
         ],
       ),
       actions: [
         ElevatedButton(
           onPressed: () => Navigator.of(ctx).pop(),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFEA580C),
+            backgroundColor: const Color(0xFF0284C7),
             foregroundColor: Colors.white,
           ),
           child: const Text('Done'),

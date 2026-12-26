@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
 
 class NewBookingModal extends StatefulWidget {
   final VoidCallback onBookingCreated;

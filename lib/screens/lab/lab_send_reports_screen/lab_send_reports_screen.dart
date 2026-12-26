@@ -1,30 +1,23 @@
 import 'package:flutter/material.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
-import '../../../utils/responsive.dart';
-import 'widgets/lab_history_widgets.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
+import 'widget/lab_send_reports_widgets.dart';
 
-class LabHistoryScreen extends StatefulWidget {
-  const LabHistoryScreen({super.key});
+class LabSendReportsScreen extends StatefulWidget {
+  const LabSendReportsScreen({super.key});
 
   @override
-  State<LabHistoryScreen> createState() => _LabHistoryScreenState();
+  State<LabSendReportsScreen> createState() => _LabSendReportsScreenState();
 }
 
-class _LabHistoryScreenState extends State<LabHistoryScreen> {
-  List<LabActivity> _activities = [];
+class _LabSendReportsScreenState extends State<LabSendReportsScreen> {
+  List<LabReport> _reports = [];
   bool _isLoading = true;
   String _searchQuery = '';
-  String _selectedTab = 'All Activities';
-  LabActivity? _selectedActivity;
+  String _selectedTab = 'All Reports';
 
-  static const _tabs = [
-    'All Activities',
-    'Booking',
-    'Sample',
-    'Report',
-    'Communication',
-  ];
+  static const _tabs = ['All Reports', 'Ready', 'Pending', 'Sent'];
 
   @override
   void initState() {
@@ -34,14 +27,44 @@ class _LabHistoryScreenState extends State<LabHistoryScreen> {
 
   Future<void> _loadData() async {
     setState(() => _isLoading = true);
-    final activities = await LabDataService.getActivities();
+    final reports = await LabDataService.getReports();
     if (!mounted) return;
     setState(() {
-      _activities = activities;
-      if (_activities.isNotEmpty) {
-        _selectedActivity = _activities.first;
-      }
+      _reports = reports;
       _isLoading = false;
+    });
+  }
+
+  Future<void> _sendWhatsApp(LabReport r) async {
+    final phone = r.patientPhone.replaceAll(RegExp(r'[^0-9]'), '');
+    final msg = Uri.encodeComponent(
+      'Hello ${r.patientName}, your lab report (${r.reportId}) for ${r.testsPackageName} is ${r.status}.',
+    );
+    final uri = Uri.parse('https://wa.me/$phone?text=$msg');
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  void _markSent(LabReport r) {
+    setState(() {
+      final idx = _reports.indexWhere((item) => item.id == r.id);
+      if (idx != -1) {
+        _reports[idx] = LabReport(
+          id: r.id,
+          reportId: r.reportId,
+          patientName: r.patientName,
+          patientPhone: r.patientPhone,
+          patientAge: r.patientAge,
+          patientGender: r.patientGender,
+          referredBy: r.referredBy,
+          testsPackageName: r.testsPackageName,
+          reportDate: r.reportDate,
+          status: 'Delivered',
+          isSent: true,
+          sampleId: r.sampleId,
+          sampleType: r.sampleType,
+          collectionDate: r.collectionDate,
+        );
+      }
     });
   }
 
@@ -51,37 +74,29 @@ class _LabHistoryScreenState extends State<LabHistoryScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isDesktop = Responsive.isDesktop(context);
-    final filtered = _activities.where((a) {
-      final matchesTab = _selectedTab == 'All Activities' || a.type == _selectedTab;
+    final filtered = _reports.where((r) {
+      final matchesTab = _selectedTab == 'All Reports' ||
+          (_selectedTab == 'Sent' ? r.isSent : r.status == _selectedTab);
       final q = _searchQuery.toLowerCase();
       final matchesSearch = q.isEmpty ||
-          a.description.toLowerCase().contains(q) ||
-          a.referenceId.toLowerCase().contains(q) ||
-          (a.patientName?.toLowerCase().contains(q) ?? false);
+          r.patientName.toLowerCase().contains(q) ||
+          r.reportId.toLowerCase().contains(q);
       return matchesTab && matchesSearch;
     }).toList();
 
-    final listWidget = LabHistoryList(
-      activities: filtered,
-      selectedActivity: _selectedActivity,
-      onSelectActivity: (a) => setState(() => _selectedActivity = a),
-    );
-    final detailWidget = LabHistoryDetailCard(activity: _selectedActivity);
-
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Lab History & Audit Logs',
+            'Send Reports',
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: isDark ? Colors.white : const Color(0xFF1E293B)),
           ),
           const SizedBox(height: 4),
           const Text(
-            'Track all laboratory bookings, samples, reports, and communications',
+            'Deliver diagnostic reports to patients via WhatsApp',
             style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
           ),
           const SizedBox(height: 20),
@@ -110,7 +125,7 @@ class _LabHistoryScreenState extends State<LabHistoryScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _searchQuery = v),
               decoration: InputDecoration(
-                hintText: 'Search activity logs...',
+                hintText: 'Search by patient or report ID...',
                 hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
                 prefixIcon: const Icon(Icons.search, size: 18, color: Color(0xFF94A3B8)),
                 filled: true,
@@ -128,17 +143,11 @@ class _LabHistoryScreenState extends State<LabHistoryScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          if (isDesktop)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 3, child: listWidget),
-                const SizedBox(width: 24),
-                Expanded(flex: 2, child: detailWidget),
-              ],
-            )
-          else
-            Column(children: [listWidget, const SizedBox(height: 20), detailWidget]),
+          LabSendReportsTable(
+            reports: filtered,
+            onSendWhatsApp: _sendWhatsApp,
+            onMarkSent: _markSent,
+          ),
         ],
       ),
     );

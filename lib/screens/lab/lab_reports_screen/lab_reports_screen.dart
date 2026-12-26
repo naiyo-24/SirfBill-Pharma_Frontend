@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../models/lab_models.dart';
-import '../../../services/lab_data_service.dart';
-import '../../../utils/responsive.dart';
-import 'widgets/lab_reports_list.dart';
-import 'widgets/lab_reports_viewer.dart';
+import '../../../../models/lab_models.dart';
+import '../../../../services/lab_data_service.dart';
+import '../../../../utils/responsive.dart';
+import 'widget/lab_reports_list.dart';
+import 'widget/lab_reports_viewer.dart';
 
 class LabReportsScreen extends StatefulWidget {
   const LabReportsScreen({super.key});

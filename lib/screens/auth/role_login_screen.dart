@@ -88,7 +88,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
           !userId.contains('counter')) {
         isValidRole = false;
         errorMsg = 'Unauthorized: Only CRM or Counter admins can access this module.';
-      } else if (widget.roleName == 'Lab Test' &&
+      } else if (widget.roleName == 'Lab Booking' &&
           !userId.contains('lab') &&
           !userId.contains('counter')) {
         isValidRole = false;
@@ -494,7 +494,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
         Text(
           (widget.roleName == 'Counter' || widget.roleName == 'Billing Counter')
               ? 'Streamline your Pharmacy Billing, Inventory Tracking,\nand Daily Counter Operations.'
-              : widget.roleName == 'Lab Test'
+              : widget.roleName == 'Lab Booking'
               ? 'Streamline your Diagnostic Test Bookings, Sample Tracking,\nand Digital Lab Reports.'
               : widget.roleName == 'Subscription'
               ? 'Manage your All-in-One Pharmacy Suite plans,\nbilling access, and renewals effortlessly.'
@@ -523,7 +523,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
             'Reliable & Secure',
             'Your data is always safe',
           ),
-        ] else if (widget.roleName == 'Lab Test') ...[
+        ] else if (widget.roleName == 'Lab Booking') ...[
           _buildFeatureItem(
             Icons.science,
             'Fast Test Bookings',
@@ -543,7 +543,7 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
           _buildFeatureItem(
             Icons.workspace_premium_rounded,
             'All-in-One Access',
-            'Unlock Billing Counter, Lab Test & CRM',
+            'Unlock Billing Counter, Lab Booking & CRM',
           ),
           _buildFeatureItem(
             Icons.calendar_month_rounded,

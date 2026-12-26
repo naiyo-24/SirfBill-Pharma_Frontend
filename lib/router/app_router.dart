@@ -28,11 +28,11 @@ import '../screens/lab/lab_tests_screen/lab_tests_screen.dart';
 import '../screens/lab/lab_templates_screen/lab_templates_screen.dart';
 import '../screens/lab/lab_templates_screen/lab_create_template_screen.dart';
 import '../screens/lab/lab_packages_screen/lab_packages_screen.dart';
-import '../screens/lab/lab_bookings_screen.dart';
+import '../screens/lab/lab_bookings_screen/lab_bookings_screen.dart';
 import '../screens/lab/lab_sample_tracking_screen/lab_sample_tracking_screen.dart';
-import '../screens/lab/lab_reports_screen.dart';
-import '../screens/lab/lab_send_reports_screen.dart';
-import '../screens/lab/lab_history_screen.dart';
+import '../screens/lab/lab_reports_screen/lab_reports_screen.dart';
+import '../screens/lab/lab_send_reports_screen/lab_send_reports_screen.dart';
+import '../screens/lab/lab_history_screen/lab_history_screen.dart';
 
 import '../screens/crm/crm_dashboard.dart';
 import '../screens/crm/crm_dashboard_home.dart';
@@ -255,6 +255,14 @@ final goRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
+              path: '/lab/bookings',
+              builder: (context, state) => const LabBookingsScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
               path: '/lab/tests',
               builder: (context, state) => const LabTestsScreen(),
             ),
@@ -281,14 +289,6 @@ final goRouter = GoRouter(
             GoRoute(
               path: '/lab/packages',
               builder: (context, state) => const LabPackagesScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/lab/bookings',
-              builder: (context, state) => const LabBookingsScreen(),
             ),
           ],
         ),

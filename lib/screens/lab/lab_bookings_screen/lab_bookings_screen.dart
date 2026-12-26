@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../models/lab_models.dart';
-import '../../services/lab_data_service.dart';
-import 'widgets/lab_bookings_widgets.dart';
-import 'widgets/new_booking_modal.dart';
+import '../../../models/lab_models.dart';
+import '../../../services/lab_data_service.dart';
+import 'widget/lab_bookings_widgets.dart';
+import 'widget/new_booking_modal.dart';
 
 class LabBookingsScreen extends StatefulWidget {
   const LabBookingsScreen({super.key});

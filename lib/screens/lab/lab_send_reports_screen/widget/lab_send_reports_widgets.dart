@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../models/lab_models.dart';
+import '../../../../models/lab_models.dart';
 
 // --- Lab Send Reports Table ---
 class LabSendReportsTable extends StatelessWidget {

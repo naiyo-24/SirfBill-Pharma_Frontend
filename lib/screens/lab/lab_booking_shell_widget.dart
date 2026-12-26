@@ -76,7 +76,7 @@ class LabDashboardHeader extends StatelessWidget {
           ],
           const SizedBox(width: 8),
           ModuleProfileMenu(
-            moduleName: 'Lab Test',
+            moduleName: 'Lab Booking',
             shopName: shopName,
             isDark: isDark,
             isMobile: !isDesktop,
@@ -186,10 +186,10 @@ class LabDashboardSidebar extends StatelessWidget {
   });
 
   static const _navItems = <(IconData, String)>[
+    (Icons.calendar_today_outlined, 'Bookings'),
     (Icons.science_outlined, 'Lab Tests'),
     (Icons.description_outlined, 'Templates'),
     (Icons.inventory_2_outlined, 'Packages'),
-    (Icons.calendar_today_outlined, 'Bookings'),
     (Icons.track_changes_outlined, 'Sample Tracking'),
     (Icons.analytics_outlined, 'Reports'),
     (Icons.send_outlined, 'Send Reports'),

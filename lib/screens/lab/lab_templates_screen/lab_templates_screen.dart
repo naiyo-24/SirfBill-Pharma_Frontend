@@ -110,7 +110,7 @@ class _LabTemplatesScreenState extends State<LabTemplatesScreen> {
                 icon: const Icon(Icons.add, size: 18),
                 label: const Text('Create Template'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEA580C),
+                  backgroundColor: const Color(0xFF0284C7),
                   foregroundColor: Colors.white,
                 ),
               ),

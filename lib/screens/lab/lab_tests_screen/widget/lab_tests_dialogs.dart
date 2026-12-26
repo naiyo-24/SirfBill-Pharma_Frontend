@@ -181,7 +181,7 @@ class LabTestsDialogs {
                 onSaved();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEA580C),
+                backgroundColor: const Color(0xFF0284C7),
                 foregroundColor: Colors.white,
               ),
               child: Text(existingTest == null ? 'Add Test' : 'Save Changes'),
@@ -233,7 +233,7 @@ class LabTestsDialogs {
                       if (ctx.mounted) Navigator.pop(ctx);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFEA580C),
+                      backgroundColor: const Color(0xFF0284C7),
                       foregroundColor: Colors.white,
                     ),
                     child: const Text('Add'),

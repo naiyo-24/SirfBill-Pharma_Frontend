@@ -154,7 +154,7 @@ class LabPackagesDialogs {
                 onSaved();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEA580C),
+                backgroundColor: const Color(0xFF0284C7),
                 foregroundColor: Colors.white,
               ),
               child: Text(existingPackage == null ? 'Create' : 'Save Changes'),

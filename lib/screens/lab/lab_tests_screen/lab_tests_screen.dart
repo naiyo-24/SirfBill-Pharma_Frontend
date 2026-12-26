@@ -106,7 +106,7 @@ class _LabTestsScreenState extends ConsumerState<LabTestsScreen> {
                   subtitle: '$activeCount active',
                   icon: Icons.science_outlined,
                   bgColor: const Color(0xFFFFF7ED),
-                  iconColor: const Color(0xFFEA580C),
+                  iconColor: const Color(0xFF0284C7),
                 ),
               ),
               SizedBox(

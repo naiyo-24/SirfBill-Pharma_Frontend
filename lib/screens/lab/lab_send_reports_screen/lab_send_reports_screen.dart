@@ -108,7 +108,7 @@ class _LabSendReportsScreenState extends State<LabSendReportsScreen> {
               return ChoiceChip(
                 label: Text(tab),
                 selected: selected,
-                selectedColor: const Color(0xFFEA580C),
+                selectedColor: const Color(0xFF0284C7),
                 labelStyle: TextStyle(
                   color: selected ? Colors.white : const Color(0xFF64748B),
                   fontWeight: FontWeight.w600,

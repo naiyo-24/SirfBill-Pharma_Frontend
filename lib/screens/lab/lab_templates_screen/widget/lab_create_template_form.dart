@@ -121,7 +121,7 @@ class LabCreateTemplateForm extends StatelessWidget {
                 icon: const Icon(Icons.add, size: 16),
                 label: const Text('Add Field'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEA580C),
+                  backgroundColor: const Color(0xFF0284C7),
                   foregroundColor: Colors.white,
                 ),
               ),

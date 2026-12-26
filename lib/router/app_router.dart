@@ -247,6 +247,10 @@ final goRouter = GoRouter(
         ),
       ],
     ),
+    GoRoute(
+      path: '/lab/bookings',
+      redirect: (_, _) => '/lab/booking',
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return LabDashboard(navigationShell: navigationShell);

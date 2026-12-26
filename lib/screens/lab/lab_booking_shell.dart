@@ -91,8 +91,13 @@ class _LabDashboardState extends ConsumerState<LabDashboard> {
       drawer: isDesktop ? null : Drawer(child: sidebar),
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxHeight < 90) {
+              return const SizedBox.shrink();
+            }
+            return Column(
+              children: [
             LabDashboardHeader(
               isDesktop: isDesktop,
               isDark: isDark,
@@ -121,6 +126,8 @@ class _LabDashboardState extends ConsumerState<LabDashboard> {
               ),
             ),
           ],
+            );
+          },
         ),
       ),
     );

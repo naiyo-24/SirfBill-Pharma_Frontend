@@ -8,7 +8,7 @@ import '../../../services/subscription_service.dart';
 import '../../../utils/responsive.dart';
 import '../../../utils/server_time_helper.dart';
 import '../counter/widgets/auth/logout_confirmation_dialog.dart';
-import 'widgets/lab_dashboard_shell.dart';
+import 'lab_booking_shell_widget.dart';
 
 class LabDashboard extends ConsumerStatefulWidget {
   final StatefulNavigationShell navigationShell;

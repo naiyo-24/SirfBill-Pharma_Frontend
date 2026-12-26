@@ -23,7 +23,7 @@ import '../screens/counter/add_purchase_bill_screen.dart';
 import '../services/inventory_service.dart';
 import '../models/stock_alert_item.dart';
 
-import '../screens/lab/lab_dashboard.dart';
+import '../screens/lab/lab_booking_shell.dart';
 import '../screens/lab/lab_tests_screen.dart';
 import '../screens/lab/lab_templates_screen.dart';
 import '../screens/lab/lab_create_template_screen.dart';

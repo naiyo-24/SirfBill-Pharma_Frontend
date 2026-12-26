@@ -478,7 +478,7 @@ class DashboardScreen extends ConsumerWidget {
                                       primaryColor: const Color(
                                         0xFFF97316,
                                       ),
-                                      nextRoute: '/lab/bookings',
+                                      nextRoute: '/lab/booking',
                                       isDark: isDark,
                                       indexText: '02',
                                       isWeb: isWeb,
@@ -525,7 +525,7 @@ class DashboardScreen extends ConsumerWidget {
                                         'Fast Lab Test Bookings, Sample Tracking & Reports.',
                                     icon: Icons.science_rounded,
                                     primaryColor: const Color(0xFFF97316),
-                                    nextRoute: '/lab/bookings',
+                                    nextRoute: '/lab/booking',
                                     isDark: isDark,
                                     indexText: '02',
                                     isWeb: isWeb,

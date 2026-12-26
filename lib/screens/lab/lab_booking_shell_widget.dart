@@ -186,7 +186,7 @@ class LabDashboardSidebar extends StatelessWidget {
   });
 
   static const _navItems = <(IconData, String)>[
-    (Icons.calendar_today_outlined, 'Bookings'),
+    (Icons.calendar_today_outlined, 'New Booking'),
     (Icons.science_outlined, 'Lab Tests'),
     (Icons.description_outlined, 'Templates'),
     (Icons.inventory_2_outlined, 'Packages'),

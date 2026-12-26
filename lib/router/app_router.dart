@@ -28,7 +28,7 @@ import '../screens/lab/lab_tests_screen/lab_tests_screen.dart';
 import '../screens/lab/lab_templates_screen/lab_templates_screen.dart';
 import '../screens/lab/lab_templates_screen/lab_create_template_screen.dart';
 import '../screens/lab/lab_packages_screen/lab_packages_screen.dart';
-import '../screens/lab/lab_bookings_screen/lab_bookings_screen.dart';
+import '../screens/lab/lab_booking_screen/lab_booking_screen.dart';
 import '../screens/lab/lab_sample_tracking_screen/lab_sample_tracking_screen.dart';
 import '../screens/lab/lab_reports_screen/lab_reports_screen.dart';
 import '../screens/lab/lab_send_reports_screen/lab_send_reports_screen.dart';
@@ -255,8 +255,8 @@ final goRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/lab/bookings',
-              builder: (context, state) => const LabBookingsScreen(),
+              path: '/lab/booking',
+              builder: (context, state) => const LabBookingScreen(),
             ),
           ],
         ),

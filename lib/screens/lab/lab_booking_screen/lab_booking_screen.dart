@@ -81,45 +81,100 @@ class _LabBookingScreenState extends ConsumerState<LabBookingScreen> {
 
     return Scaffold(
       backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final isDesktop = constraints.maxWidth >= 900;
-          if (isDesktop) {
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(flex: 6, child: catalog),
-                  const SizedBox(width: 16),
-                  Expanded(flex: 4, child: summaryPane),
-                ],
-              ),
-            );
-          }
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0284C7),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.science_rounded, color: Colors.white, size: 22),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'New Lab Booking',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                        ),
+                      ),
+                      Text(
+                        'Create A New Lab Booking, Search Tests & Add To Cart',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Refresh Catalog',
+                  onPressed: () {
+                    ref.invalidate(labTestsProvider);
+                    ref.invalidate(labPackagesProvider);
+                  },
+                  icon: Icon(
+                    Icons.refresh_rounded,
+                    color: isDark ? Colors.white : const Color(0xFF1E293B),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isDesktop = constraints.maxWidth >= 900;
+                if (isDesktop) {
+                  return Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(flex: 6, child: catalog),
+                        const SizedBox(width: 16),
+                        Expanded(flex: 4, child: summaryPane),
+                      ],
+                    ),
+                  );
+                }
 
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                child: SegmentedButton<int>(
-                  segments: [
-                    const ButtonSegment(value: 0, label: Text('Tests')),
-                    ButtonSegment(value: 1, label: Text('Summary (${_cartItems.length})')),
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                      child: SegmentedButton<int>(
+                        segments: [
+                          const ButtonSegment(value: 0, label: Text('Tests')),
+                          ButtonSegment(value: 1, label: Text('Summary (${_cartItems.length})')),
+                        ],
+                        selected: {_mobileTabIndex},
+                        onSelectionChanged: (s) => setState(() => _mobileTabIndex = s.first),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                        child: _mobileTabIndex == 0 ? catalog : summaryPane,
+                      ),
+                    ),
                   ],
-                  selected: {_mobileTabIndex},
-                  onSelectionChanged: (s) => setState(() => _mobileTabIndex = s.first),
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  child: _mobileTabIndex == 0 ? catalog : summaryPane,
-                ),
-              ),
-            ],
-          );
-        },
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

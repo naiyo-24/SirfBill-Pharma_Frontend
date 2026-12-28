@@ -159,36 +159,109 @@ class _LabBookingCatalogState extends State<LabBookingCatalog> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Available Lab Tests & Packages',
+                      style: TextStyle(
+                        color: textPrimary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      '${items.length} items',
+                      style: const TextStyle(
+                        color: accent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 10),
-                SizedBox(
-                  height: 34,
-                  child: ListView.separated(
+                Center(
+                  child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    itemCount: categories.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
-                    itemBuilder: (context, index) {
-                      final cat = categories[index];
-                      final selected = _selectedFilter == cat;
-                      return ChoiceChip(
-                        label: Text(cat),
-                        selected: selected,
-                        onSelected: (_) => setState(() => _selectedFilter = cat),
-                        selectedColor: accent,
-                        backgroundColor: widget.isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
-                        labelStyle: TextStyle(
-                          color: selected ? Colors.white : textPrimary,
-                          fontSize: 12,
-                          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                        ),
-                        side: BorderSide(color: selected ? accent : border),
-                      );
-                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: categories.map((cat) {
+                        final selected = _selectedFilter == cat;
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: ChoiceChip(
+                            label: Text(cat),
+                            selected: selected,
+                            onSelected: (_) => setState(() => _selectedFilter = cat),
+                            selectedColor: accent,
+                            backgroundColor: widget.isDark
+                                ? const Color(0xFF0F172A)
+                                : const Color(0xFFF1F5F9),
+                            labelStyle: TextStyle(
+                              color: selected ? Colors.white : textPrimary,
+                              fontSize: 12,
+                              fontWeight:
+                                  selected ? FontWeight.w600 : FontWeight.w500,
+                            ),
+                            side: BorderSide(color: selected ? accent : border),
+                          ),
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          Divider(height: 1, color: border),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: widget.isDark
+                  ? const Color(0xFF0F172A)
+                  : const Color(0xFFF8FAFC),
+              border: Border.symmetric(horizontal: BorderSide(color: border)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 4,
+                  child: Text('Test / Package',
+                      style: TextStyle(
+                          color: textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text('Code',
+                      style: TextStyle(
+                          color: textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text('Sample',
+                      style: TextStyle(
+                          color: textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
+                ),
+                SizedBox(
+                  width: 72,
+                  child: Text('Price (₹)',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                          color: textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
+                ),
+                const SizedBox(width: 88),
+              ],
+            ),
+          ),
           Expanded(
             child: items.isEmpty
                 ? Center(
@@ -198,79 +271,86 @@ class _LabBookingCatalogState extends State<LabBookingCatalog> {
                     ),
                   )
                 : ListView.separated(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     itemCount: items.length,
                     separatorBuilder: (_, _) => Divider(height: 1, color: border),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       final isAdded = widget.selectedIds.contains(item.id);
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Row(
                           children: [
                             Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    item.name,
-                                    style: TextStyle(
-                                      color: textPrimary,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                              flex: 4,
+                              child: Text(
+                                item.name,
+                                style: TextStyle(
+                                  color: textPrimary,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 2,
+                              child: Text(
+                                item.subtitle,
+                                style: TextStyle(color: textMuted, fontSize: 12),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Expanded(
+                              flex: 2,
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: accent.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(4),
                                   ),
-                                  const SizedBox(height: 4),
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 4,
-                                    children: [
-                                      Text(item.subtitle, style: TextStyle(color: textMuted, fontSize: 12)),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                        decoration: BoxDecoration(
-                                          color: accent.withValues(alpha: 0.12),
-                                          borderRadius: BorderRadius.circular(4),
-                                        ),
-                                        child: Text(
-                                          item.sampleType,
-                                          style: const TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600),
-                                        ),
-                                      ),
-                                    ],
+                                  child: Text(
+                                    item.sampleType,
+                                    style: const TextStyle(
+                                        color: accent,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600),
                                   ),
-                                ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 72,
+                              child: Text(
+                                '₹${item.price.toStringAsFixed(0)}',
+                                textAlign: TextAlign.right,
+                                style: TextStyle(
+                                  color: textPrimary,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  '₹${item.price.toStringAsFixed(0)}',
-                                  style: TextStyle(
-                                    color: textPrimary,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                            SizedBox(
+                              width: 76,
+                              child: ElevatedButton(
+                                onPressed: () => widget.onToggleItem(item),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor:
+                                      isAdded ? const Color(0xFF16A34A) : accent,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 8),
+                                  minimumSize: const Size(76, 32),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8)),
                                 ),
-                                Text(
-                                  item.gstPercent > 0 ? '+${item.gstPercent.toStringAsFixed(0)}% GST' : '0% GST',
-                                  style: TextStyle(color: textMuted, fontSize: 11),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 12),
-                            ElevatedButton(
-                              onPressed: () => widget.onToggleItem(item),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: isAdded ? const Color(0xFF16A34A) : accent,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                minimumSize: const Size(76, 34),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                child: Text(isAdded ? 'Added ✓' : '+ Add',
+                                    style: const TextStyle(fontSize: 12)),
                               ),
-                              child: Text(isAdded ? 'Added ✓' : '+ Add', style: const TextStyle(fontSize: 12)),
                             ),
                           ],
                         ),

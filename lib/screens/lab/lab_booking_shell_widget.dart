@@ -238,7 +238,7 @@ class LabDashboardSidebar extends StatelessWidget {
                             fontSize: 11,
                             color: isDark
                                 ? const Color(0xFF94A3B8)
-                                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+                                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B),
                           ),
                         ),
                       ],
@@ -286,7 +286,7 @@ class LabDashboardSidebar extends StatelessWidget {
                         Icon(
                           isDark ? Icons.light_mode : Icons.dark_mode,
                           size: 20,
-                          color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+                          color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B),
                         ),
                         if (isExpanded) ...[
                           const SizedBox(width: 12),
@@ -294,7 +294,7 @@ class LabDashboardSidebar extends StatelessWidget {
                             isDark ? 'Light Mode' : 'Dark Mode',
                             style: const TextStyle(
                               color: Color(0xFF64748B),
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w600,
                               fontSize: 14,
                             ),
                           ),
@@ -364,7 +364,7 @@ class LabDashboardSidebar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       color: isDark
-                          ? isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B)
+                          ? isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B)
                           : const Color(0xFF94A3B8),
                     ),
                   ),
@@ -390,6 +390,11 @@ class LabDashboardSidebar extends StatelessWidget {
             ? const Color(0xFF0284C7).withValues(alpha: 0.12)
             : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
+        border: isSelected
+            ? Border.all(
+                color: const Color(0xFF0284C7).withValues(alpha: 0.35),
+              )
+            : null,
       ),
       child: AnimatedCrossFade(
         duration: const Duration(milliseconds: 200),
@@ -407,7 +412,7 @@ class LabDashboardSidebar extends StatelessWidget {
                 size: 20,
                 color: isSelected
                     ? const Color(0xFF0284C7)
-                    : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+                    : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B),
               ),
               const SizedBox(width: 12),
               SizedBox(
@@ -416,10 +421,10 @@ class LabDashboardSidebar extends StatelessWidget {
                   title,
                   style: TextStyle(
                     fontWeight:
-                        isSelected ? FontWeight.bold : FontWeight.w500,
+                        isSelected ? FontWeight.bold : FontWeight.w600,
                     color: isSelected
                         ? const Color(0xFF0284C7)
-                        : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+                        : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B),
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -433,7 +438,7 @@ class LabDashboardSidebar extends StatelessWidget {
             size: 20,
             color: isSelected
                 ? const Color(0xFF0284C7)
-                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B),
           ),
         ),
       ),

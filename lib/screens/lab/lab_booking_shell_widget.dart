@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:intl/intl.dart';
 import '../../../utils/responsive.dart';
 import '../../../utils/server_time_helper.dart';
@@ -62,14 +63,6 @@ class LabDashboardHeader extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          IconButton(
-            tooltip: 'Refresh',
-            onPressed: onRefreshTap,
-            icon: Icon(
-              Icons.refresh_rounded,
-              color: isDark ? Colors.white : const Color(0xFF1E293B),
-            ),
-          ),
           if (isDesktop) ...[
             const SizedBox(width: 8),
             _LabLiveClock(isDark: isDark),
@@ -215,6 +208,36 @@ class LabDashboardSidebar extends StatelessWidget {
         bottom: !isDesktop,
         child: Column(
           children: [
+            if (isExpanded)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Lab Booking Module',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Manage Your Diagnostic Operations',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark
+                              ? const Color(0xFF94A3B8)
+                              : const Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             Expanded(
               child: ListView.builder(
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -319,7 +342,27 @@ class LabDashboardSidebar extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                final version =
+                    snapshot.hasData ? snapshot.data!.version : '3.0.7';
+                final label = isExpanded ? 'SirfBill v$version' : 'v$version';
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 16.0),
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: isDark
+                          ? const Color(0xFF64748B)
+                          : const Color(0xFF94A3B8),
+                    ),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -335,7 +378,9 @@ class LabDashboardSidebar extends StatelessWidget {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFF0284C7) : Colors.transparent,
+        color: isSelected
+            ? const Color(0xFF0284C7).withValues(alpha: 0.12)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
       child: AnimatedCrossFade(
@@ -352,7 +397,9 @@ class LabDashboardSidebar extends StatelessWidget {
               Icon(
                 icon,
                 size: 20,
-                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                color: isSelected
+                    ? const Color(0xFF0284C7)
+                    : const Color(0xFF64748B),
               ),
               const SizedBox(width: 12),
               SizedBox(
@@ -362,7 +409,9 @@ class LabDashboardSidebar extends StatelessWidget {
                   style: TextStyle(
                     fontWeight:
                         isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected ? Colors.white : const Color(0xFF64748B),
+                    color: isSelected
+                        ? const Color(0xFF0284C7)
+                        : const Color(0xFF64748B),
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -374,7 +423,9 @@ class LabDashboardSidebar extends StatelessWidget {
           child: Icon(
             icon,
             size: 20,
-            color: isSelected ? Colors.white : const Color(0xFF64748B),
+            color: isSelected
+                ? const Color(0xFF0284C7)
+                : const Color(0xFF64748B),
           ),
         ),
       ),

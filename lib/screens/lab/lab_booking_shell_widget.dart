@@ -238,7 +238,7 @@ class LabDashboardSidebar extends StatelessWidget {
                             fontSize: 11,
                             color: isDark
                                 ? const Color(0xFF94A3B8)
-                                : const Color(0xFF64748B),
+                                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
                           ),
                         ),
                       ],
@@ -286,7 +286,7 @@ class LabDashboardSidebar extends StatelessWidget {
                         Icon(
                           isDark ? Icons.light_mode : Icons.dark_mode,
                           size: 20,
-                          color: const Color(0xFF64748B),
+                          color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
                         ),
                         if (isExpanded) ...[
                           const SizedBox(width: 12),
@@ -364,7 +364,7 @@ class LabDashboardSidebar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       color: isDark
-                          ? const Color(0xFF64748B)
+                          ? isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B)
                           : const Color(0xFF94A3B8),
                     ),
                   ),
@@ -407,7 +407,7 @@ class LabDashboardSidebar extends StatelessWidget {
                 size: 20,
                 color: isSelected
                     ? const Color(0xFF0284C7)
-                    : const Color(0xFF64748B),
+                    : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
               ),
               const SizedBox(width: 12),
               SizedBox(
@@ -419,7 +419,7 @@ class LabDashboardSidebar extends StatelessWidget {
                         isSelected ? FontWeight.bold : FontWeight.w500,
                     color: isSelected
                         ? const Color(0xFF0284C7)
-                        : const Color(0xFF64748B),
+                        : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -433,7 +433,7 @@ class LabDashboardSidebar extends StatelessWidget {
             size: 20,
             color: isSelected
                 ? const Color(0xFF0284C7)
-                : const Color(0xFF64748B),
+                : isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
           ),
         ),
       ),

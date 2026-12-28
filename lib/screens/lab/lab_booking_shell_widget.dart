@@ -46,17 +46,17 @@ class LabDashboardHeader extends StatelessWidget {
           IconButton(icon: const Icon(Icons.menu), onPressed: onMenuTap),
           SizedBox(width: isDesktop ? 12 : 4),
           SizedBox(
-            width: isDesktop ? 160 : 80,
+            width: isDesktop ? 160 : 120,
             height: 85,
             child: OverflowBox(
               minWidth: 0,
               minHeight: 0,
-              maxHeight: isDesktop ? 160 : 72,
-              maxWidth: isDesktop ? 200 : 80,
+              maxHeight: isDesktop ? 160 : 95,
+              maxWidth: isDesktop ? 200 : 130,
               alignment: Alignment.centerLeft,
               child: Image.asset(
                 isDark ? 'assets/icon.png' : 'assets/iconn.png',
-                height: isDesktop ? 160 : 72,
+                height: isDesktop ? 160 : 95,
                 fit: BoxFit.contain,
               ),
             ),

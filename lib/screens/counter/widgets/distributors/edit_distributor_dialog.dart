@@ -84,8 +84,15 @@ class _EditDistributorDialogState extends ConsumerState<EditDistributorDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return AlertDialog(
-      title: const Text('Edit Distributor', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
+      title: Text(
+        'Edit Distributor',
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: isDark ? Colors.white : const Color(0xFF1E293B),
+        ),
+      ),
       content: SizedBox(
         width: 400,
         child: Form(
@@ -142,7 +149,12 @@ class _EditDistributorDialogState extends ConsumerState<EditDistributorDialog> {
       actions: [
         TextButton(
           onPressed: _isLoading ? null : () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+          child: Text(
+            'Cancel',
+            style: TextStyle(
+              color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+            ),
+          ),
         ),
         ElevatedButton(
           onPressed: _isLoading ? null : _submit,

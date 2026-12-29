@@ -159,26 +159,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Row(
-            children: [
-              Icon(Icons.check_circle_outline, color: Colors.white, size: 20),
-              SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  "Invoice draft saved! You can access it anytime from the 'Draft Invoices' (auto-retained for 30 days).",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                ),
-              ),
-            ],
-          ),
-          backgroundColor: const Color(0xFF1E293B),
-          duration: const Duration(seconds: 4),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      );
+      showTopSnackBar(context, "Invoice draft saved! You can access it anytime from 'Draft Invoices' (auto-retained for 30 days).", isSuccess: true);
       ref.read(billingProvider.notifier).clearBill();
       _customerNameController.clear();
       _customerPhoneController.clear();
@@ -751,17 +732,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     });
 
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          "Loaded '${bill.invoiceNo}' for editing. Make your adjustments and click 'Generate Bill' to update.",
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: const Color(0xFFD97706),
-        duration: const Duration(seconds: 5),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    showTopSnackBar(context, "Loaded '${bill.invoiceNo}' for editing. Make your adjustments and click 'Generate Bill' to update.");
   }
 
   Future<void> _reprintBill(SavedBill bill) async {
@@ -1280,33 +1251,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
       if (mounted) {
         if (lowStockNames.isNotEmpty) {
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Row(
-                children: [
-                  const Icon(Icons.warning_amber_rounded, color: Colors.white),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Bill generated! ⚠️ Low stock alert: ${lowStockNames.join(", ")}',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ],
-              ),
-              backgroundColor: Colors.deepOrange,
-              duration: const Duration(seconds: 5),
-            ),
-          );
+          showTopSnackBar(context, 'Bill generated! ⚠️ Low stock alert: ${lowStockNames.join(", ")}', isSuccess: true);
         } else {
-          scaffoldMessenger.showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Bill generated and saved successfully! Preparing to print...',
-              ),
-              backgroundColor: Colors.green,
-            ),
-          );
+          showTopSnackBar(context, 'Bill generated and saved successfully! Preparing to print...', isSuccess: true);
         }
       }
 
@@ -1363,28 +1310,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
         // App Toaster notifying the cashier that bill is saved to Invoices
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Row(
-              children: [
-                const Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    isRectifiedRun
-                        ? "Invoice '$invoiceNo' updated successfully! Saved to 'Invoices' page."
-                        : "Bill '$invoiceNo' generated successfully! Saved to 'Invoices' page.",
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                  ),
-                ),
-              ],
-            ),
-            backgroundColor: const Color(0xFF166534),
-            duration: const Duration(seconds: 4),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          ),
-        );
+        showTopSnackBar(context, isRectifiedRun ? 'Bill updated successfully!' : "Bill generated successfully! Saved to 'Invoices' page.", isSuccess: true);
       }
 
       // Wait a tiny bit to allow the pop animation to finish, preventing !_debugLocked crash
@@ -1468,12 +1394,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       return; // Exit here since we already cleaned up
     } catch (e) {
       if (mounted) {
-        scaffoldMessenger.showSnackBar(
-          SnackBar(
-            content: Text('Error generating bill: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Error generating bill: $e', isError: true);
       }
     } finally {
       // Fallback cleanup in case of errors
@@ -1608,13 +1529,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     );
 
     if (existingIndex >= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${item['name'].toString().split(' - Item')[0]} is already in the cart!'),
-          backgroundColor: Colors.orange,
-          duration: const Duration(seconds: 2),
-        ),
-      );
+      showTopSnackBar(context, '${item['name']} is already in the cart.');
       return;
     } else {
       if (stock <= 0) {
@@ -1701,12 +1616,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         'id': item['inventory_item_id'],
       });
       // ignore: use_build_context_synchronously
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Added ${item['name'].toString().split(' - Item')[0]} to cart'),
-          duration: const Duration(seconds: 1),
-        ),
-      );
+      showTopSnackBar(context, 'Added ${item['name']} to cart', isSuccess: true);
     }
   }
 

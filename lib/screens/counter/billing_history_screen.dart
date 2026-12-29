@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import '../../services/billing_history_service.dart';
 import 'package:intl/intl.dart';
 
@@ -32,9 +33,7 @@ class _BillingHistoryScreenState extends State<BillingHistoryScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isLoading = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error loading history: $e')));
+        showTopSnackBar(context, 'Error loading history: $e');
       }
     }
   }

@@ -346,9 +346,7 @@ void showEditCustomerDialog(
                         }
                       } catch (e) {
                         if (context.mounted) {
-                          ScaffoldMessenger.of(
-                            context,
-                          ).showSnackBar(SnackBar(content: Text('Error: $e')));
+                          showTopSnackBar(context, 'Error: $e', isError: true);
                         }
                       }
                     },

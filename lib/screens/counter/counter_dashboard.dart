@@ -4,6 +4,7 @@ import '../../services/subscription_service.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:intl/intl.dart';
 import '../../utils/responsive.dart';
 import 'package:go_router/go_router.dart';
@@ -1435,38 +1436,7 @@ child: const _DashboardLiveClock(isMobile: true),
                         child: InkWell(
                           onTap: () async {
                             ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: const Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 14,
-                                      height: 14,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      'Checking for updates...',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                behavior: SnackBarBehavior.floating,
-                                duration: const Duration(seconds: 2),
-                                backgroundColor: const Color(0xFF166534),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                margin: const EdgeInsets.all(16),
-                              ),
-                            );
+                            showTopSnackBar(context, 'Checking for updates...');
                             final checkResult =
                                 await WindowsAutoUpdater.checkForUpdateDetailed();
                             if (context.mounted) {
@@ -1475,41 +1445,7 @@ child: const _DashboardLiveClock(isMobile: true),
                                     context, checkResult.updateInfo!);
                               } else {
                                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Row(
-                                      children: [
-                                        Icon(
-                                          checkResult.isError
-                                              ? Icons.error_outline
-                                              : Icons.check_circle_outline,
-                                          color: Colors.white,
-                                          size: 18,
-                                        ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: Text(
-                                            checkResult.message,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    behavior: SnackBarBehavior.floating,
-                                    duration: const Duration(seconds: 3),
-                                    backgroundColor: checkResult.isError
-                                        ? Colors.red.shade800
-                                        : const Color(0xFF166534),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    margin: const EdgeInsets.all(16),
-                                  ),
-                                );
+                                showTopSnackBar(context, checkResult.message, isError: true);
                               }
                             }
                           },

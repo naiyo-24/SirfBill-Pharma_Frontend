@@ -57,13 +57,7 @@ class _EditManufacturerDialogState
 
       if (mounted) {
         Navigator.pop(context, true);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Manufacturer updated successfully!'),
-            backgroundColor: Color(0xFF166534),
-            duration: Duration(seconds: 2),
-          ),
-        );
+        showTopSnackBar(context, 'Manufacturer updated successfully!');
       }
     } catch (e) {
       if (mounted) {

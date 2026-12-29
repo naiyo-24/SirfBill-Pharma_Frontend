@@ -41,13 +41,7 @@ class _AddManufacturerDialogState extends ConsumerState<AddManufacturerDialog> {
 
       if (mounted) {
         Navigator.pop(context, newMfg);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Manufacturer added successfully!'),
-            backgroundColor: Color(0xFF166534),
-            duration: Duration(seconds: 2),
-          ),
-        );
+        showTopSnackBar(context, 'Manufacturer added successfully!');
       }
     } catch (e) {
       if (mounted) {

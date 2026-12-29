@@ -46,9 +46,7 @@ class _ShopManagementScreenState extends ConsumerState<ShopManagementScreen> {
     } catch (e) {
       if (mounted && !silent) {
         setState(() => _isLoading = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error loading shops: $e')));
+        showTopSnackBar(context, 'Error loading shops: $e');
       }
     }
   }
@@ -89,15 +87,11 @@ class _ShopManagementScreenState extends ConsumerState<ShopManagementScreen> {
         await ExportService.exportToCSV(exportData, filename);
       }
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Export successful!')));
+        showTopSnackBar(context, 'Export successful!');
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+        showTopSnackBar(context, 'Export failed: $e');
       }
     }
   }

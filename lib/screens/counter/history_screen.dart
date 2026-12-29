@@ -137,9 +137,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Generating Excel Report...')));
+      showTopSnackBar(context, 'Generating Excel Report...');
   
       var excel = Excel.createExcel();
       Sheet sheetObject = excel['History'];
@@ -211,9 +209,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Generating PDF Report...')));
+      showTopSnackBar(context, 'Generating PDF Report...');
   
       final dataToExport = targetData.map((tx) => {
         'Date': tx['date'].toString(),
@@ -1878,14 +1874,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                                               tx['originalBill'],
                                                             );
                                                           } else {
-                                                            ScaffoldMessenger.of(
+                                                            showTopSnackBar(
                                                               context,
-                                                            ).showSnackBar(
-                                                              const SnackBar(
-                                                                content: Text(
-                                                                  'Detailed view not available for synced backend bills yet.',
-                                                                ),
-                                                              ),
+                                                              'Detailed view not available for synced backend bills yet.',
                                                             );
                                                           }
                                                         },

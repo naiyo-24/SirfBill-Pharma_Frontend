@@ -133,9 +133,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
   Future<void> _saveDraft() async {
     if (_currentBill.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Cannot save empty draft')));
+      showTopSnackBar(context, 'Cannot save empty draft');
       return;
     }
 

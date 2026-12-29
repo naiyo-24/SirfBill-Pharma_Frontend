@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import '../../utils/server_time_helper.dart';
 import '../../services/export_service.dart';
 import '../../widgets/custom_pagination.dart';
@@ -401,15 +402,11 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         await ExportService.exportToCSV(exportData, filename);
       }
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Export successful!')));
+        showTopSnackBar(context, 'Export successful!');
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+        showTopSnackBar(context, 'Export failed: $e');
       }
     }
   }

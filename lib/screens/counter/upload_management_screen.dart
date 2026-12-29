@@ -1391,26 +1391,7 @@ class _UploadManagementScreenState
         if (isStockIncreased) {
           final String billNumText = createdPurchaseBillNumber != null ? ' (#$createdPurchaseBillNumber)' : '';
           final String amountText = generatedBillAmount > 0 ? ' of ₹${generatedBillAmount.toStringAsFixed(2)}' : '';
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Row(
-                children: [
-                  const Icon(Icons.check_circle_rounded, color: Colors.white, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'Stock increased by +$addedStock units. An unpaid purchase bill$billNumText$amountText has been generated for Distributor [$dynamicDistributorName].',
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Colors.white),
-                    ),
-                  ),
-                ],
-              ),
-              backgroundColor: const Color(0xFF166534),
-              duration: const Duration(seconds: 5),
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-          );
+          showTopSnackBar(context, 'Stock increased by +$addedStock units. An unpaid purchase bill$billNumText$amountText has been generated for Distributor [$dynamicDistributorName].');
         } else {
           showTopSnackBar(context, _editingItemId != null
                     ? 'Medicine updated successfully!'
@@ -1420,15 +1401,7 @@ class _UploadManagementScreenState
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              e.toString().replaceAll('Exception: ', ''),
-              style: TextStyle(color: Theme.of(context).cardColor),
-            ),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, e.toString(), isError: true);
       }
     } finally {
       if (mounted) {

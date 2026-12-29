@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/manufacturer.dart';
 import '../../providers/counter_providers.dart';
@@ -70,21 +71,11 @@ class _ManufacturersScreenState extends ConsumerState<ManufacturersScreen> {
                     .deleteManufacturer(mfg.id);
                 if (mounted) {
                   nav.pop();
-                  scaffoldMessenger.showSnackBar(
-                    const SnackBar(
-                      content: Text('Manufacturer deleted successfully'),
-                      backgroundColor: Color(0xFF166534),
-                    ),
-                  );
+                  showTopSnackBar(context, 'Manufacturer deleted successfully');
                 }
               } catch (e) {
                 if (mounted) {
-                  scaffoldMessenger.showSnackBar(
-                    SnackBar(
-                      content: Text('Failed to delete manufacturer: $e'),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
+                  showTopSnackBar(context, 'Failed to delete manufacturer: $e', isError: true);
                 }
               }
             },

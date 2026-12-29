@@ -1983,61 +1983,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                                           ),
                                                         ),
                                                       ),
-                                                      const SizedBox(width: 8),
-                                                      OutlinedButton.icon(
-                                                        onPressed: () {},
-                                                        icon: Image.asset(
-                                                          'assets/whatsapp.png',
-                                                          height: 14,
-                                                          errorBuilder:
-                                                              (
-                                                                c,
-                                                                e,
-                                                                s,
-                                                              ) => const Icon(
-                                                                Icons.chat,
-                                                                size: 14,
-                                                                color: Color(
-                                                                  0xFF22C55E,
-                                                                ),
-                                                              ),
-                                                        ),
-                                                        label: const Text(
-                                                          'Send',
-                                                          style: TextStyle(
-                                                            color: Color(
-                                                              0xFF166534,
-                                                            ),
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            fontSize: 11,
-                                                          ),
-                                                        ),
-                                                        style: OutlinedButton.styleFrom(
-                                                          minimumSize:
-                                                              const Size(0, 32),
-                                                          padding:
-                                                              const EdgeInsets.symmetric(
-                                                                horizontal: 8,
-                                                              ),
-                                                          side:
-                                                              const BorderSide(
-                                                                color: Color(
-                                                                  0xFF22C55E,
-                                                                ),
-                                                              ),
-                                                          shape: RoundedRectangleBorder(
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                  6,
-                                                                ),
-                                                          ),
-                                                          backgroundColor:
-                                                              const Color(
-                                                                0xFFDCFCE7,
-                                                              ),
-                                                        ),
-                                                      ),
                                                     ],
                                                   ),
                                                 ),
@@ -2284,29 +2229,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         minimumSize: const Size(0, 32),
                         side: BorderSide(color: Theme.of(context).dividerColor),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      onPressed: () {},
-                      icon: Image.asset(
-                        'assets/whatsapp.png',
-                        height: 14,
-                        errorBuilder: (c, e, s) => const Icon(Icons.chat, size: 14, color: Color(0xFF22C55E)),
-                      ),
-                      label: const Text(
-                        'Send',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF166534),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        minimumSize: const Size(0, 32),
-                        backgroundColor: const Color(0xFFDCFCE7),
-                        side: const BorderSide(color: Color(0xFF22C55E)),
                       ),
                     ),
                   ],

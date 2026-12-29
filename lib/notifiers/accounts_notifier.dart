@@ -4,7 +4,6 @@ import '../services/transaction_service.dart';
 import '../services/account_service.dart';
 import '../services/accounting_extended_service.dart';
 import '../services/billing_service.dart';
-import '../config/api_constants.dart';
 import '../providers/counter_providers.dart';
 
 class AccountsState {
@@ -87,7 +86,7 @@ class AccountsNotifier extends AsyncNotifier<AccountsState> {
   }) async {
     final allTxns = await TransactionService.getTransactions(
       shopId: shopId,
-      limit: ApiConstants.defaultFetchLimit,
+      limit: 50,
     );
 
     // Dynamically build category list from all transactions

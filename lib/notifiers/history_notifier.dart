@@ -7,18 +7,33 @@ import '../services/billing_history_service.dart';
 class HistoryState {
   final List<Map<String, dynamic>> transactions;
   final Map<String, dynamic> summary;
+  final bool hasMore;
+  final bool isLoadingMore;
+  final int skip;
 
-  HistoryState({required this.transactions, required this.summary});
+  HistoryState({
+    required this.transactions,
+    required this.summary,
+    this.hasMore = false,
+    this.isLoadingMore = false,
+    this.skip = 0,
+  });
 }
 
 class HistoryNotifier extends AsyncNotifier<HistoryState> {
+  static const int _pageSize = 50;
+  bool _isFetching = false;
+
   @override
   Future<HistoryState> build() async {
-    return _fetchHistory();
+    return _fetchHistory(skip: 0);
   }
 
-  Future<HistoryState> _fetchHistory() async {
-    final response = await BillingService.getPosHistory();
+  Future<HistoryState> _fetchHistory({int skip = 0}) async {
+    final response = await BillingService.getPosHistory(
+      skip: skip,
+      limit: _pageSize,
+    );
 
     final historyList = response['history'] as List? ?? [];
 
@@ -117,14 +132,55 @@ class HistoryNotifier extends AsyncNotifier<HistoryState> {
       };
     }).toList();
 
+    final items = transactions.cast<Map<String, dynamic>>();
     return HistoryState(
-      transactions: transactions.cast<Map<String, dynamic>>(),
+      transactions: items,
       summary: Map<String, dynamic>.from(response['summary'] ?? {}),
+      hasMore: items.length >= _pageSize,
+      skip: skip,
     );
   }
 
   Future<void> reloadHistory() async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => _fetchHistory());
+    if (_isFetching) return;
+    _isFetching = true;
+    try {
+      state = const AsyncValue.loading();
+      state = await AsyncValue.guard(() => _fetchHistory(skip: 0));
+    } finally {
+      _isFetching = false;
+    }
+  }
+
+  Future<void> loadMoreHistory() async {
+    final current = state.value;
+    if (_isFetching || current == null || !current.hasMore || current.isLoadingMore) {
+      return;
+    }
+    _isFetching = true;
+    state = AsyncValue.data(
+      HistoryState(
+        transactions: current.transactions,
+        summary: current.summary,
+        hasMore: current.hasMore,
+        isLoadingMore: true,
+        skip: current.skip,
+      ),
+    );
+    try {
+      final nextSkip = current.skip + _pageSize;
+      final nextPage = await _fetchHistory(skip: nextSkip);
+      state = AsyncValue.data(
+        HistoryState(
+          transactions: [...current.transactions, ...nextPage.transactions],
+          summary: nextPage.summary.isNotEmpty ? nextPage.summary : current.summary,
+          hasMore: nextPage.transactions.length >= _pageSize,
+          isLoadingMore: false,
+          skip: nextSkip,
+        ),
+      );
+    } finally {
+      _isFetching = false;
+    }
   }
 }

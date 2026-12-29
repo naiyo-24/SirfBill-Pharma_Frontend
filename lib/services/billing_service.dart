@@ -1,7 +1,6 @@
 import '../config/api_client.dart';
 import '../utils/server_time_helper.dart';
 import 'inventory_service.dart';
-import '../config/api_constants.dart';
 
 class BillingService {
   static Future<Map<String, dynamic>> checkout({
@@ -137,7 +136,8 @@ class BillingService {
   }
 
   static Future<Map<String, dynamic>> getPosHistory({
-    int limit = ApiConstants.defaultFetchLimit,
+    int skip = 0,
+    int limit = 50,
     int? days,
   }) async {
     try {
@@ -146,6 +146,7 @@ class BillingService {
       final Map<String, dynamic> queryParams = {
         'shop_id': shopId,
         'tenant_id': shopId,
+        'skip': skip,
         'limit': limit,
         '_t': DateTime.now().millisecondsSinceEpoch,
       };

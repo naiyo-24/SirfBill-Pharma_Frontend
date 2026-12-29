@@ -35,9 +35,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(historyProvider.notifier).reloadHistory();
-    });
     BillingHistoryService.historyUpdated.addListener(_onHistoryUpdated);
   }
 
@@ -1572,6 +1569,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   setState(() {
                                     _currentPage = page;
                                   });
+                                  if (page >= totalPages &&
+                                      historyState.hasMore &&
+                                      !historyState.isLoadingMore) {
+                                    ref
+                                        .read(historyProvider.notifier)
+                                        .loadMoreHistory();
+                                  }
                                 },
                               ),
                             ],

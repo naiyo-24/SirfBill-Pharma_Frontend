@@ -586,7 +586,10 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Row(
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 4,
+                                              crossAxisAlignment: WrapCrossAlignment.center,
                                               children: [
                                                 Text(
                                                   bill.invoiceNo,
@@ -596,7 +599,6 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                                     color: isDark ? Colors.white : const Color(0xFF1E293B),
                                                   ),
                                                 ),
-                                                const SizedBox(width: 8),
                                                 Container(
                                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                                   decoration: BoxDecoration(

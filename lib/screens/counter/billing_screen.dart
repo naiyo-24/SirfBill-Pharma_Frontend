@@ -219,7 +219,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Customer saved to database successfully!'),
+            content: Text('Customer Details Saved Successfully.'),
           ),
         );
       }

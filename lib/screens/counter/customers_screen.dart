@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import '../../utils/server_time_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/counter_providers.dart';
@@ -212,9 +213,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                                 } else {
                                   await ExportService.exportToExcel(exportData, 'customers_export');
                                 }
-                                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Export successful!')));
+                                if (context.mounted) showTopSnackBar(context, 'Export successful!');
                               } catch (e) {
-                                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+                                if (context.mounted) showTopSnackBar(context, 'Export failed: $e');
                               }
                             },
                           ),
@@ -1126,9 +1127,7 @@ Icon(
       try {
         await CustomerService.deleteCustomer(customerId);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Customer deleted successfully')),
-          );
+          showTopSnackBar(context, 'Customer deleted successfully');
           if (_selectedCustomer?['full_id'] == customerId) {
             setState(() {
               _selectedCustomer = null;
@@ -1139,9 +1138,7 @@ Icon(
       } catch (e) {
         if (mounted) {
           final errorMessage = e.toString().replaceAll('Exception: ', '');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
-          );
+          showTopSnackBar(context, errorMessage, isError: true);
         }
       }
     }
@@ -1554,13 +1551,7 @@ Icon(
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Message sent to ${customer['phone']}',
-                              ),
-                            ),
-                          );
+                          showTopSnackBar(context, 'Message sent to ${customer['phone']}',);
                         },
                         icon: const Icon(
                           Icons.chat_bubble_outline,
@@ -2000,9 +1991,7 @@ Icon(
 
     if (filtered.isEmpty) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No records found for the selected period.')),
-        );
+        showTopSnackBar(context, 'No records found for the selected period.');
       }
       return;
     }

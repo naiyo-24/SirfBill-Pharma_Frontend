@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../../utils/server_time_helper.dart';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 import 'package:file_saver/file_saver.dart';
@@ -193,9 +194,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
   Future<void> _saveCustomerToDb() async {
     if (_customerNameController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a customer name to save.')),
-      );
+      showTopSnackBar(context, 'Please enter a customer name to save.');
       return;
     }
 
@@ -217,11 +216,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         ref.invalidate(customerProvider);
         _fetchCustomers();
         
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Customer Details Saved Successfully.'),
-          ),
-        );
+        showTopSnackBar(context, 'Customer Details Saved Successfully.');
       }
     } catch (e) {
       if (mounted) {
@@ -415,11 +410,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                 });
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Draft invoice loaded successfully!'),
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Draft invoice loaded successfully!');
                               },
                             ),
                           );
@@ -856,9 +847,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
   Future<void> _showBillPreview() async {
     if (_currentBill.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add items to the bill first.')),
-      );
+      showTopSnackBar(context, 'Please add items to the bill first.');
       return;
     }
 
@@ -1011,29 +1000,14 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                         final locationMsg = result.savedPath != null
                                             ? ' Saved to: ${result.savedPath}'
                                             : '';
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text('Word document downloaded successfully!$locationMsg'),
-                                            backgroundColor: Colors.green,
-                                          ),
-                                        );
+                                        showTopSnackBar(context, 'Word document downloaded successfully!$locationMsg', isSuccess: true);
                                       } else {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text('Failed to save Word document: ${result.errorMessage ?? "Unknown error"}'),
-                                            backgroundColor: Colors.red,
-                                          ),
-                                        );
+                                        showTopSnackBar(context, 'Failed to save Word document: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                       }
                                     }
                                   } catch (e) {
                                     if (context.mounted) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                          content: Text('Failed to download Word document: $e'),
-                                          backgroundColor: Colors.red,
-                                        ),
-                                      );
+                                      showTopSnackBar(context, 'Failed to download Word document: $e', isError: true);
                                     }
                                   }
                                 },
@@ -1080,29 +1054,14 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                         final locationMsg = result.savedPath != null
                                             ? ' Saved to: ${result.savedPath}'
                                             : '';
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text('Excel spreadsheet downloaded successfully!$locationMsg'),
-                                            backgroundColor: Colors.green,
-                                          ),
-                                        );
+                                        showTopSnackBar(context, 'Excel spreadsheet downloaded successfully!$locationMsg', isSuccess: true);
                                       } else {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text('Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}'),
-                                            backgroundColor: Colors.red,
-                                          ),
-                                        );
+                                        showTopSnackBar(context, 'Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                       }
                                     }
                                   } catch (e) {
                                     if (context.mounted) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                          content: Text('Failed to download Excel spreadsheet: $e'),
-                                          backgroundColor: Colors.red,
-                                        ),
-                                      );
+                                      showTopSnackBar(context, 'Failed to download Excel spreadsheet: $e', isError: true);
                                     }
                                   }
                                 },
@@ -1154,9 +1113,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     if (_isGeneratingBill) return; // Prevent double clicks
 
     if (_currentBill.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add items to the bill first.')),
-      );
+      showTopSnackBar(context, 'Please add items to the bill first.');
       return;
     }
 
@@ -1936,12 +1893,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                     _fetchDoctors();
                     _fetchCustomers();
                     
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Refreshed inventory and data.'),
-                        duration: Duration(seconds: 1),
-                      ),
-                    );
+                    showTopSnackBar(context, 'Refreshed inventory and data.');
                   },
                   icon: Icon(
                     Icons.refresh,

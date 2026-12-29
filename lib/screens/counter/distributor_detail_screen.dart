@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/distributor_provider.dart';
@@ -658,21 +659,14 @@ class DistributorDetailScreen extends ConsumerWidget {
 
                                       if (context.mounted) {
                                         Navigator.pop(context);
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text('Bill marked as PAID via $selectedPaymentMethod!'),
-                                            backgroundColor: Colors.green,
-                                          ),
-                                        );
+                                        showTopSnackBar(context, 'Bill marked as PAID via $selectedPaymentMethod!', isSuccess: true);
                                       }
                                     } catch (e) {
                                       if (context.mounted) {
                                         setDialogState(() {
                                           isPaying = false;
                                         });
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
-                                        );
+                                        showTopSnackBar(context, 'Error: $e', isError: true);
                                       }
                                     }
                                   },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 import '../../../../services/accounting_extended_service.dart';
 
 class PayablesView extends StatefulWidget {
@@ -155,13 +156,7 @@ class _PayablesViewState extends State<PayablesView> {
                           child: Center(
                             child: TextButton.icon(
                               onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Make Payment dialog coming soon!',
-                                    ),
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Make Payment dialog coming soon!',);
                               },
                               icon: Icon(
                                 Icons.upload,

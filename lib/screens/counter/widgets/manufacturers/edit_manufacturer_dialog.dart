@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../models/manufacturer.dart';
 import '../../../../providers/manufacturer_provider.dart';
@@ -66,13 +67,7 @@ class _EditManufacturerDialogState
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-          ),
-        );
+        showTopSnackBar(context, 'Error: $e', isError: true);
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/distributor_provider.dart';
 
@@ -56,15 +57,12 @@ class _AddDistributorDialogState extends ConsumerState<AddDistributorDialog> {
       
       if (mounted) {
         Navigator.pop(context, newDistributor);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Distributor added successfully!'), backgroundColor: Color(0xFF166534)),
+        showTopSnackBar(context, 'Distributor added successfully!', backgroundColor: Color(0xFF166534),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
-        );
+        showTopSnackBar(context, 'Error: $e', isError: true);
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../widgets/rack_dropdown.dart';
 import '../../../../widgets/category_dropdown.dart';
@@ -318,12 +319,7 @@ class InventoryDialogs {
                         });
                         if (context.mounted) {
                           Navigator.pop(context);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Medicine updated successfully!'),
-                              backgroundColor: Colors.green,
-                            ),
-                          );
+                          showTopSnackBar(context, 'Medicine updated successfully!', isSuccess: true);
                           // Refresh both providers directly with fresh network calls
                           ref.read(inventoryProvider.notifier).loadInventory();
                           ref.read(billingInventoryProvider.notifier).loadInventory();
@@ -331,12 +327,7 @@ class InventoryDialogs {
                         }
                       } catch (e) {
                         if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Failed to update: $e'),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
+                          showTopSnackBar(context, 'Failed to update: $e', isError: true);
                         }
                       }
                     },

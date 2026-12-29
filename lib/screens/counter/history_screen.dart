@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import '../../utils/server_time_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/counter_providers.dart';
@@ -131,7 +132,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   
       if (targetData.isEmpty) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No data available to export for the selected filter!')));
+          showTopSnackBar(context, 'No data available to export for the selected filter!');
         }
         return;
       }
@@ -184,14 +185,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         // ignore: use_build_context_synchronously
         if (result.success) {
           final locationMsg = result.savedPath != null ? ' Saved to: ${result.savedPath}' : '';
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Excel report saved successfully!$locationMsg'), backgroundColor: Colors.green));
+          showTopSnackBar(context, 'Excel report saved successfully!$locationMsg', isSuccess: true);
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error saving: ${result.errorMessage ?? "Unknown error"}'), backgroundColor: Colors.red));
+          showTopSnackBar(context, 'Error saving: ${result.errorMessage ?? "Unknown error"}', isError: true);
         }
       } catch (e) {
         // ignore: duplicate_ignore
         // ignore: use_build_context_synchronously
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error saving: $e'), backgroundColor: Colors.red));
+        showTopSnackBar(context, 'Error saving: $e', isError: true);
       }
     }
   }
@@ -205,7 +206,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
       if (targetData.isEmpty) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No data available to export for the selected filter!')));
+          showTopSnackBar(context, 'No data available to export for the selected filter!');
         }
         return;
       }
@@ -338,29 +339,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   final locationMsg = result.savedPath != null
                                       ? ' Saved to: ${result.savedPath}'
                                       : '';
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Word document downloaded successfully!$locationMsg'),
-                                      backgroundColor: Colors.green,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Word document downloaded successfully!$locationMsg', isSuccess: true);
                                 } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Failed to save Word document: ${result.errorMessage ?? "Unknown error"}'),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Failed to save Word document: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                 }
                               }
                             } catch (e) {
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Failed to download Word document: $e'),
-                                    backgroundColor: Colors.red,
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Failed to download Word document: $e', isError: true);
                               }
                             }
                           },
@@ -404,29 +390,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   final locationMsg = result.savedPath != null
                                       ? ' Saved to: ${result.savedPath}'
                                       : '';
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Excel spreadsheet downloaded successfully!$locationMsg'),
-                                      backgroundColor: Colors.green,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Excel spreadsheet downloaded successfully!$locationMsg', isSuccess: true);
                                 } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}'),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                 }
                               }
                             } catch (e) {
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Failed to download Excel spreadsheet: $e'),
-                                    backgroundColor: Colors.red,
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Failed to download Excel spreadsheet: $e', isError: true);
                               }
                             }
                           },
@@ -470,29 +441,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   final locationMsg = result.savedPath != null
                                       ? ' Saved to: ${result.savedPath}'
                                       : '';
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Word document downloaded successfully!$locationMsg'),
-                                      backgroundColor: Colors.green,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Word document downloaded successfully!$locationMsg', isSuccess: true);
                                 } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Failed to save Word document: ${result.errorMessage ?? "Unknown error"}'),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Failed to save Word document: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                 }
                               }
                             } catch (e) {
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Failed to download Word document: $e'),
-                                    backgroundColor: Colors.red,
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Failed to download Word document: $e', isError: true);
                               }
                             }
                           },
@@ -530,29 +486,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   final locationMsg = result.savedPath != null
                                       ? ' Saved to: ${result.savedPath}'
                                       : '';
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Excel spreadsheet downloaded successfully!$locationMsg'),
-                                      backgroundColor: Colors.green,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Excel spreadsheet downloaded successfully!$locationMsg', isSuccess: true);
                                 } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}'),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
+                                  showTopSnackBar(context, 'Failed to save Excel spreadsheet: ${result.errorMessage ?? "Unknown error"}', isError: true);
                                 }
                               }
                             } catch (e) {
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Failed to download Excel spreadsheet: $e'),
-                                    backgroundColor: Colors.red,
-                                  ),
-                                );
+                                showTopSnackBar(context, 'Failed to download Excel spreadsheet: $e', isError: true);
                               }
                             }
                           },
@@ -2210,11 +2151,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                         if (tx['originalBill'] != null) {
                           _viewBill(tx['originalBill']);
                         } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Detailed view not available for synced backend bills yet.'),
-                            ),
-                          );
+                          showTopSnackBar(context, 'Detailed view not available for synced backend bills yet.');
                         }
                       },
                       icon: Icon(Icons.visibility, size: 14, color: Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xFF1E293B)),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 import '../../../../themes/app_colors.dart';
 
 import '../../../../services/customer_service.dart';
@@ -139,9 +140,7 @@ void showAddCustomerDialog(BuildContext context, VoidCallback onCustomerAdded) {
                 ElevatedButton(
                   onPressed: () async {
                     if (nameCtrl.text.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Name is required')),
-                      );
+                      showTopSnackBar(context, 'Name is required');
                       return;
                     }
                     final newCust = Customer(
@@ -156,11 +155,7 @@ void showAddCustomerDialog(BuildContext context, VoidCallback onCustomerAdded) {
                     if (context.mounted) {
                       Navigator.pop(context);
                       onCustomerAdded();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Customer Added Successfully!'),
-                        ),
-                      );
+                      showTopSnackBar(context, 'Customer Added Successfully!');
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -329,9 +324,7 @@ void showEditCustomerDialog(
                   ElevatedButton(
                     onPressed: () async {
                       if (nameCtrl.text.isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Name is required')),
-                        );
+                        showTopSnackBar(context, 'Name is required');
                         return;
                       }
                       final updatedCust = Customer(
@@ -349,11 +342,7 @@ void showEditCustomerDialog(
                         if (context.mounted) {
                           Navigator.pop(context);
                           onCustomerUpdated();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Customer Updated Successfully!'),
-                            ),
-                          );
+                          showTopSnackBar(context, 'Customer Updated Successfully!');
                         }
                       } catch (e) {
                         if (context.mounted) {

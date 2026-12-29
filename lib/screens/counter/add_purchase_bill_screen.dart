@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/counter_providers.dart';
@@ -173,7 +174,7 @@ class _AddPurchaseBillScreenState extends ConsumerState<AddPurchaseBillScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+        showTopSnackBar(context, 'Error: $e', isError: true);
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -350,7 +351,7 @@ class _AddPurchaseBillScreenState extends ConsumerState<AddPurchaseBillScreen> {
                               ),
                               onPressed: isSaving ? null : () async {
                                 if (nameCtrl.text.isEmpty || bpCtrl.text.isEmpty || spCtrl.text.isEmpty) {
-                                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please fill required fields *'), backgroundColor: Colors.red));
+                                  showTopSnackBar(context, 'Please fill required fields *', isError: true);
                                   return;
                                 }
                                 setDialogState(() => isSaving = true);
@@ -394,10 +395,10 @@ class _AddPurchaseBillScreenState extends ConsumerState<AddPurchaseBillScreen> {
                                     ref.invalidate(inventoryProvider); // Refresh global stock
                                     ref.invalidate(purchaseInventoryProvider); // Refresh local search list
                                     Navigator.pop(context);
-                                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Medicine created & added to bill!'), backgroundColor: Colors.green));
+                                    showTopSnackBar(context, 'Medicine created & added to bill!', isSuccess: true);
                                   }
                                 } catch (e) {
-                                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red));
+                                  if (context.mounted) showTopSnackBar(context, 'Error: $e', isError: true);
                                 } finally {
                                   if (context.mounted) setDialogState(() => isSaving = false);
                                 }
@@ -482,9 +483,7 @@ class _AddPurchaseBillScreenState extends ConsumerState<AddPurchaseBillScreen> {
                       searchQuery: _searchCtrl.text.isNotEmpty ? _searchCtrl.text : null,
                       distributorId: _filterByDistributor ? widget.distributor['id'] : null,
                     );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Medicine list refreshed!'), duration: Duration(seconds: 1)),
-                    );
+                    showTopSnackBar(context, 'Medicine list refreshed!');
                   },
                   icon: const Icon(Icons.refresh),
                   tooltip: 'Refresh Medicines',

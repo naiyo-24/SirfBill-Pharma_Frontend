@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../services/inventory_service.dart';
@@ -238,29 +239,13 @@ class _UploadManagementScreenState
 
           if (mounted) {
             ref.invalidate(inventoryProvider);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  message,
-                  style: TextStyle(color: Theme.of(context).cardColor),
-                ),
-                backgroundColor: Colors.green,
-              ),
-            );
+            showTopSnackBar(context, message, isSuccess: true);
           }
         }
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Upload failed: $e',
-              style: TextStyle(color: Theme.of(context).cardColor),
-            ),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Upload failed: $e', isError: true);
       }
     } finally {
       if (mounted) {
@@ -294,12 +279,7 @@ class _UploadManagementScreenState
     ];
     await ExportService.exportToCSV(templateData, 'inventory_upload_template');
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Template downloaded successfully!'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      showTopSnackBar(context, 'Template downloaded successfully!', isSuccess: true);
     }
   }
 
@@ -1260,15 +1240,7 @@ class _UploadManagementScreenState
         _priceCtrl.text.isEmpty ||
         _stockCtrl.text.isEmpty ||
         _expiryCtrl.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Please fill all required fields.',
-            style: TextStyle(color: Theme.of(context).cardColor),
-          ),
-          backgroundColor: Colors.red,
-        ),
-      );
+      showTopSnackBar(context, 'Please fill all required fields.', isError: true);
       return;
     }
     try {
@@ -1285,15 +1257,7 @@ class _UploadManagementScreenState
               );
         } catch (e) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  'Failed to upload image: $e',
-                  style: TextStyle(color: Theme.of(context).cardColor),
-                ),
-                backgroundColor: Colors.red,
-              ),
-            );
+            showTopSnackBar(context, 'Failed to upload image: $e', isError: true);
             setState(() => _isUploading = false);
           }
           return;
@@ -1448,17 +1412,9 @@ class _UploadManagementScreenState
             ),
           );
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                _editingItemId != null
+          showTopSnackBar(context, _editingItemId != null
                     ? 'Medicine updated successfully!'
-                    : 'Medicine added successfully!',
-                style: TextStyle(color: Theme.of(context).cardColor),
-              ),
-              backgroundColor: Colors.green,
-            ),
-          );
+                    : 'Medicine added successfully!', isSuccess: true);
         }
         Navigator.pop(context, true);
       }

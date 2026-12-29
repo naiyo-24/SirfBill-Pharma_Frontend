@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../providers/distributor_provider.dart';
@@ -111,15 +112,11 @@ class DistributorListView extends ConsumerWidget {
                                           await ref.read(distributorServiceProvider).deleteDistributor(dist['id']);
                                           ref.invalidate(distributorsProvider);
                                           if (context.mounted) {
-                                            ScaffoldMessenger.of(context).showSnackBar(
-                                              const SnackBar(content: Text('Distributor deleted successfully'), backgroundColor: Colors.green),
-                                            );
+                                            showTopSnackBar(context, 'Distributor deleted successfully', isSuccess: true);
                                           }
                                         } catch (e) {
                                           if (context.mounted) {
-                                            ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
-                                            );
+                                            showTopSnackBar(context, 'Error: $e', isError: true);
                                           }
                                         }
                                       },

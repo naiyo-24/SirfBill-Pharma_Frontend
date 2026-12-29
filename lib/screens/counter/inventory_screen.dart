@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import '../../utils/server_time_helper.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -217,21 +218,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         await ExportService.exportToPDF(data, filename, shopDetails);
       }
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Exported as $format successfully!'),
-            backgroundColor: Colors.green,
-          ),
-        );
+        showTopSnackBar(context, 'Exported as $format successfully!', isSuccess: true);
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to export: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Failed to export: $e', isError: true);
       }
     }
   }
@@ -262,22 +253,12 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
       try {
         await InventoryService.deleteMedicine(itemId);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Medicine deleted successfully!'),
-              backgroundColor: Colors.green,
-            ),
-          );
+          showTopSnackBar(context, 'Medicine deleted successfully!', isSuccess: true);
           _fetchData(_searchController.text);
         }
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Failed to delete: $e'),
-              backgroundColor: Colors.red,
-            ),
-          );
+          showTopSnackBar(context, 'Failed to delete: $e', isError: true);
         }
       }
     }

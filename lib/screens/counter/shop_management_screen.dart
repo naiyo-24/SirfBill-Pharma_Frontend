@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/counter_providers.dart';
 import '../../services/shop_service.dart';
@@ -192,17 +193,11 @@ class _ShopManagementScreenState extends ConsumerState<ShopManagementScreen> {
                       if (context.mounted) {
                         Navigator.pop(context);
                         _loadShops();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Shop added successfully'),
-                          ),
-                        );
+                        showTopSnackBar(context, 'Shop added successfully');
                       }
                     } catch (e) {
                       // ignore: use_build_context_synchronously
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Error adding shop: $e')),
-                      );
+                      showTopSnackBar(context, 'Error adding shop: $e');
                     }
                   },
                   child: const Text('Add'),
@@ -309,17 +304,11 @@ class _ShopManagementScreenState extends ConsumerState<ShopManagementScreen> {
                       if (context.mounted) {
                         Navigator.pop(context);
                         _loadShops();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Shop updated successfully'),
-                          ),
-                        );
+                        showTopSnackBar(context, 'Shop updated successfully');
                       }
                     } catch (e) {
                       // ignore: use_build_context_synchronously
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Error updating shop: $e')),
-                      );
+                      showTopSnackBar(context, 'Error updating shop: $e');
                     }
                   },
                   child: const Text('Save'),

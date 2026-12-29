@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../utils/top_snackbar.dart';
 
 class BillingDialogs {
   static void showAddCustomerDialog(
@@ -143,13 +144,7 @@ class BillingDialogs {
                 if (nameController.text.isNotEmpty &&
                     phoneController.text.isNotEmpty) {
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Customer ${nameController.text} added successfully!',
-                      ),
-                    ),
-                  );
+                  showTopSnackBar(context, 'Customer ${nameController.text} added successfully!',);
                 }
               },
               style: ElevatedButton.styleFrom(

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'package:qr/qr.dart';
 import '../../models/settings_models.dart';
 
@@ -61,12 +62,7 @@ class _BillCustomizationScreenState
         _populateFields(settings);
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Error loading settings: $e'),
-              backgroundColor: Colors.red,
-            ),
-          );
+          showTopSnackBar(context, 'Error loading settings: $e', isError: true);
         }
       }
     });
@@ -103,25 +99,13 @@ class _BillCustomizationScreenState
   Future<void> _saveSettings() async {
     final gst = _gstCtrl.text.trim();
     if (gst.isNotEmpty && !RegExp(r'^[A-Za-z0-9]{15}$').hasMatch(gst)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'GST Number must be exactly 15 alphanumeric characters',
-          ),
-          backgroundColor: Colors.red,
-        ),
-      );
+      showTopSnackBar(context, 'GST Number must be exactly 15 alphanumeric characters', isError: true);
       return;
     }
 
     final phone = _phoneCtrl.text.trim();
     if (phone.isNotEmpty && !RegExp(r'^\d{10}$').hasMatch(phone)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Phone Number must be exactly 10 digits'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      showTopSnackBar(context, 'Phone Number must be exactly 10 digits', isError: true);
       return;
     }
 
@@ -151,21 +135,11 @@ class _BillCustomizationScreenState
 
       await ref.read(settingsProvider.notifier).updateSettings(data);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Settings saved successfully'),
-            backgroundColor: Colors.green,
-          ),
-        );
+        showTopSnackBar(context, 'Settings saved successfully', isSuccess: true);
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error saving settings: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Error saving settings: $e', isError: true);
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -207,12 +181,7 @@ class _BillCustomizationScreenState
           }
         } catch (e) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Error uploading image: $e'),
-                backgroundColor: Colors.red,
-              ),
-            );
+            showTopSnackBar(context, 'Error uploading image: $e', isError: true);
           }
         }
       }
@@ -328,12 +297,7 @@ class _BillCustomizationScreenState
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error generating preview: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Error generating preview: $e', isError: true);
       }
     } finally {
       if (mounted) {
@@ -479,12 +443,7 @@ class _BillCustomizationScreenState
                         onPressed: () {
                           ref.invalidate(settingsProvider);
                           setState(() => _previewBytes = null);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Refreshing shop settings...'),
-                              duration: Duration(seconds: 1),
-                            ),
-                          );
+                          showTopSnackBar(context, 'Refreshing shop settings...');
                         },
                         icon: Icon(
                           Icons.refresh_rounded,

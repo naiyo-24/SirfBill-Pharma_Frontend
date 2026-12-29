@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../utils/top_snackbar.dart';
 import 'widgets/gst_filing/gst_filing_header_banner.dart';
 import 'widgets/gst_filing/gst_filing_history_list.dart';
 import 'widgets/gst_filing/gst_filing_support_desk.dart';
@@ -80,12 +81,7 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error picking file: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Error picking file: $e', isError: true);
       }
     }
   }
@@ -96,12 +92,7 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
     }
 
     if (_pickedFile == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please select a bill file to upload.'),
-          backgroundColor: Colors.orange,
-        ),
-      );
+      showTopSnackBar(context, 'Please select a bill file to upload.', backgroundColor: Colors.orange);
       return;
     }
 
@@ -132,21 +123,12 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
           _pickedFile = null;
         });
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Bills uploaded successfully! Our finance team will review them.'),
-            backgroundColor: Color(0xFF166534),
-          ),
+        showTopSnackBar(context, 'Bills uploaded successfully! Our finance team will review them.', backgroundColor: Color(0xFF166534),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Upload failed: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Upload failed: $e', isError: true);
       }
     } finally {
       if (mounted) {
@@ -197,21 +179,11 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
       try {
         await ref.read(gstFilingsProvider.notifier).deleteFiling(filing.id);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('File deleted successfully.'),
-              backgroundColor: Colors.green,
-            ),
-          );
+          showTopSnackBar(context, 'File deleted successfully.', isSuccess: true);
         }
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Failed to delete file: $e'),
-              backgroundColor: Colors.red,
-            ),
-          );
+          showTopSnackBar(context, 'Failed to delete file: $e', isError: true);
         }
       }
     }
@@ -219,9 +191,7 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
 
   Future<void> _downloadFile(GstFiling filing) async {
     try {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Downloading ${filing.fileName}...')),
-      );
+      showTopSnackBar(context, 'Downloading ${filing.fileName}...');
 
       final bytes = await GstFilingService.downloadFilingBytes(filing.id);
       
@@ -239,29 +209,14 @@ class _GstFilingScreenState extends ConsumerState<GstFilingScreen> {
 
       if (mounted) {
         if (result.success) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('File saved successfully! ${result.savedPath ?? ""}'),
-              backgroundColor: Colors.green,
-            ),
-          );
+          showTopSnackBar(context, 'File saved successfully! ${result.savedPath ?? ""}', isSuccess: true);
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Save error: ${result.errorMessage ?? "Failed to save file"}'),
-              backgroundColor: Colors.red,
-            ),
-          );
+          showTopSnackBar(context, 'Save error: ${result.errorMessage ?? "Failed to save file"}', isError: true);
         }
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Download failed: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        showTopSnackBar(context, 'Download failed: $e', isError: true);
       }
     }
   }
